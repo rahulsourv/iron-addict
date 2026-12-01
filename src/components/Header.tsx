@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { MapPin, Menu, X } from "lucide-react";
 import { HV_PROTEIN_URL, MAPS_URL } from "@/lib/data";
 import { scrollToId } from "./SmoothScroll";
+import { useReady } from "@/lib/ready";
 
 const links = [
   { id: "programs", label: "Programs" },
@@ -29,6 +30,7 @@ function ProteinTubIcon({ className = "" }: { className?: string }) {
 }
 
 export default function Header() {
+  const ready = useReady();
   const [compact, setCompact] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -48,7 +50,7 @@ export default function Header() {
     <>
       <motion.header
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        animate={ready ? { y: 0, opacity: 1 } : undefined}
         transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3"
       >

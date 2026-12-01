@@ -1,4 +1,5 @@
 import SmoothScroll from "@/components/SmoothScroll";
+import Preloader from "@/components/Preloader";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <SmoothScroll />
+      <Preloader />
       <Header />
       <main>
         <Hero />

@@ -9,18 +9,20 @@ import { useGSAP } from "@gsap/react";
 import { gym, img, MAPS_URL, photos } from "@/lib/data";
 import { PillButton } from "./ui";
 import { scrollToId } from "./SmoothScroll";
+import { useReady } from "@/lib/ready";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 function Word({ children, d, className = "" }: { children: React.ReactNode; d: number; className?: string }) {
+  const ready = useReady();
   return (
     <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
       <motion.span
         className={`inline-block ${className}`}
         initial={{ y: "110%", rotate: 8 }}
-        animate={{ y: "0%", rotate: 0 }}
+        animate={ready ? { y: "0%", rotate: 0 } : undefined}
         transition={{ duration: 1.1, delay: d, ease }}
       >
         {children}
@@ -30,11 +32,12 @@ function Word({ children, d, className = "" }: { children: React.ReactNode; d: n
 }
 
 function Pill({ id, d }: { id: string; d: number }) {
+  const ready = useReady();
   return (
     <motion.span
       className="relative mx-[0.12em] inline-block h-[0.78em] overflow-hidden rounded-full align-[-0.02em]"
       initial={{ width: 0 }}
-      animate={{ width: "1.9em" }}
+      animate={ready ? { width: "1.9em" } : undefined}
       transition={{ duration: 1.1, delay: d, ease: [0.76, 0, 0.24, 1] }}
     >
       <Image src={img(id, 400)} alt="" fill sizes="200px" className="object-cover" priority />
@@ -65,6 +68,7 @@ const chips = [
 
 export default function Hero() {
   const frame = useRef<HTMLDivElement>(null);
+  const ready = useReady();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -113,7 +117,7 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 1, delay: 1, ease }}
           className="mt-10 flex flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-end md:justify-between"
         >
@@ -149,7 +153,7 @@ export default function Hero() {
           <motion.div
             className="absolute inset-0"
             initial={{ scale: 1.25, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
+            animate={ready ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 1.8, delay: 0.6, ease }}
           >
             <div data-hero-img className="absolute -top-[12%] h-[124%] w-full">
