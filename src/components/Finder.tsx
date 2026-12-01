@@ -52,7 +52,7 @@ export default function Finder() {
         : quiz.days.map((d) => ({ label: d, value: d }));
 
   return (
-    <section id="finder" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-32">
+    <section id="finder" className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:py-32">
       <div className="dot-bg relative overflow-hidden rounded-[36px] border border-line bg-card p-6 md:p-14">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
@@ -139,7 +139,7 @@ export default function Finder() {
                     <div className="relative h-56 sm:h-auto">
                       <Image src={img(result.photo, 900)} alt={result.title} fill sizes="400px" className="object-cover" />
                     </div>
-                    <div className="p-7">
+                    <div className="p-6 md:p-7">
                       <p className="text-sm text-white/60">Your match</p>
                       <h3 className="mt-2 font-display text-3xl font-semibold uppercase leading-none tracking-tight">
                         {result.title}

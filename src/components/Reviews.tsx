@@ -24,7 +24,7 @@ function Card({ r }: { r: (typeof reviews)[number] }) {
 /** Three columns drifting in opposite directions; pauses on hover. */
 export default function Reviews() {
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-28 md:px-8 md:py-36">
+    <section className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div className="lg:pt-10">
           <Eyebrow n="08">Member stories</Eyebrow>

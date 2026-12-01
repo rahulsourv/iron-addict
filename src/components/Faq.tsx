@@ -10,7 +10,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-[1440px] px-4 pb-28 md:px-8 md:pb-36">
+    <section id="faq" className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:pb-36">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <Eyebrow n="09">FAQ</Eyebrow>

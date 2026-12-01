@@ -12,7 +12,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /** The gym is owner-run: one head coach who programs and coaches every member. */
 export default function Coach() {
   return (
-    <section id="coach" className="mx-auto max-w-[1440px] px-4 pb-28 md:px-8 md:pb-40">
+    <section id="coach" className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:pb-40">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
         {/* Portrait card */}
         {/* Observe an unclipped wrapper: a fully clipped element never registers as "in view". */}
@@ -42,7 +42,7 @@ export default function Coach() {
             </>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9">
+          <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-9">
             <span className="inline-block rounded-full bg-red px-3 py-1 text-xs font-medium">{coach.role}</span>
             <p className="mt-3 font-display text-3xl font-semibold uppercase leading-none tracking-tight md:text-4xl">
               {coach.name || "Iron Addicts"}
@@ -78,22 +78,22 @@ export default function Coach() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <figure className="relative mt-10 rounded-[28px] bg-ink p-7 text-white md:p-9">
-              <Quote className="absolute -top-4 left-7 h-9 w-9 rounded-full bg-red p-2" />
+            <figure className="relative mt-10 rounded-[28px] bg-ink p-6 text-white md:p-9">
+              <Quote className="absolute -top-4 left-6 h-9 w-9 rounded-full bg-red p-2 md:left-9" />
               <blockquote className="serif-i text-2xl leading-snug md:text-3xl">{coach.quote}</blockquote>
               <figcaption className="mt-4 text-sm text-white/60">— {coach.name || "The owner"}, Iron Addicts</figcaption>
             </figure>
           </Reveal>
 
-          <Reveal delay={0.4} className="mt-8 flex flex-wrap items-center gap-3">
-            <PillButton variant="red" onClick={() => scrollToId("trial")}>
+          <Reveal delay={0.4} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <PillButton variant="red" onClick={() => scrollToId("trial")} className="max-sm:w-full max-sm:justify-between">
               Train with the coach
             </PillButton>
             <a
               href={gym.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-[15px] font-medium transition-colors hover:bg-ink hover:text-white"
+              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-ink/15 px-6 text-[15px] font-medium transition-colors hover:bg-ink hover:text-white"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp the coach
             </a>

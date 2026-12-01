@@ -26,9 +26,9 @@ export default function Pricing() {
   const [annual, setAnnual] = useState(false);
 
   return (
-    <section id="pricing" className="bg-paper-2/60 py-28 md:py-36">
+    <section id="pricing" className="bg-paper-2/60 py-24 md:py-36">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <div className="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:mb-14 md:flex-row md:items-end md:gap-8">
           <div>
             <Eyebrow n="07">Membership</Eyebrow>
             <SplitHeading
@@ -62,7 +62,7 @@ export default function Pricing() {
                 <motion.div
                   whileHover={{ y: -8 }}
                   transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                  className={`relative flex h-full flex-col rounded-[32px] p-8 md:p-10 ${f ? "bg-ink text-white" : "bg-card"}`}
+                  className={`relative flex h-full flex-col rounded-[32px] p-6 md:p-10 ${f ? "bg-ink text-white" : "bg-card"}`}
                 >
                   {f && (
                     <span className="absolute right-6 top-6 rounded-full bg-red px-3 py-1 text-xs font-medium">Popular</span>

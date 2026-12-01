@@ -61,18 +61,22 @@ export default function About() {
 
   useGSAP(
     () => {
-      gsap.to("[data-speed]", {
-        yPercent: (_, el) => Number((el as HTMLElement).dataset.speed) * -12,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px)", () => {
+        gsap.to("[data-speed]", {
+          yPercent: (_, el) => Number((el as HTMLElement).dataset.speed) * -12,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+        });
       });
+      return () => mm.revert();
     },
     { scope: root }
   );
 
   return (
-    <section ref={root} className="mx-auto max-w-[1440px] px-4 py-28 md:px-8 md:py-40">
-      <div className="grid gap-10 md:grid-cols-[220px_1fr]">
+    <section ref={root} className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-40">
+      <div className="grid gap-6 md:grid-cols-[220px_1fr] md:gap-10">
         <Eyebrow n="01">About the gym</Eyebrow>
         <div>
           <SplitHeading
@@ -80,7 +84,7 @@ export default function About() {
             italic={["seriously", "health"]}
             className="font-display text-[clamp(1.7rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em]"
           />
-          <div className="mt-14 grid grid-cols-3 gap-4 border-t border-line pt-8">
+          <div className="mt-12 grid grid-cols-3 gap-4 border-t border-line pt-8 md:mt-14">
             {stats.map((s, i) => (
               <Reveal key={s.l} delay={i * 0.1}>
                 <p className="font-display text-[clamp(1.8rem,4vw,3.6rem)] font-semibold tracking-tight">
@@ -94,7 +98,7 @@ export default function About() {
       </div>
 
       {/* Why Iron Addicts — each photo backs a concrete reason to join */}
-      <div className="mt-20 grid gap-4 md:mt-28 md:grid-cols-3">
+      <div className="mt-12 grid gap-4 md:mt-28 md:grid-cols-3">
         {features.map((f, i) => (
           <div key={f.title} data-speed={f.speed} className="group">
             <div className="relative overflow-hidden rounded-[28px]">
@@ -106,7 +110,7 @@ export default function About() {
                 delay={i * 0.12}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-              <span className="absolute left-5 top-5 rounded-full bg-white/85 px-3 py-1 text-xs font-medium backdrop-blur">
+              <span className="absolute left-6 top-6 rounded-full bg-white/85 px-3 py-1 text-xs font-medium backdrop-blur">
                 {f.tag}
               </span>
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">

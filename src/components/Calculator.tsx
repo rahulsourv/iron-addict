@@ -100,7 +100,7 @@ function Segmented<T extends string | number>({
           key={String(o.value)}
           type="button"
           onClick={() => onChange(o.value)}
-          className="relative flex-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium"
+          className="relative flex-1 whitespace-nowrap rounded-full px-1.5 py-2 text-[12px] font-medium min-[360px]:px-2.5 min-[360px]:text-[13px]"
         >
           {value === o.value && (
             <motion.span
@@ -138,8 +138,8 @@ export default function Calculator() {
   const program = goal === "gain" ? "Natural Bodybuilding" : bmi >= 23 || goal === "lose" ? "Fat Loss" : "Strength Lifting";
 
   return (
-    <section id="calculator" className="mx-auto max-w-[1440px] px-4 py-28 md:px-8 md:py-36">
-      <div className="mb-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+    <section id="calculator" className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
+      <div className="mb-12 grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-8">
         <div>
           <Eyebrow n="06">Know your numbers</Eyebrow>
           <SplitHeading
@@ -155,7 +155,7 @@ export default function Calculator() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
         {/* Inputs */}
-        <div className="space-y-7 rounded-[32px] border border-line bg-card p-6 md:p-10">
+        <div className="min-w-0 space-y-7 rounded-[32px] border border-line bg-card p-6 md:p-10">
           <div className="grid gap-4 sm:grid-cols-[0.8fr_1.4fr]">
             <div>
               <p className="mb-2 text-sm text-muted">Sex</p>
@@ -177,7 +177,7 @@ export default function Calculator() {
 
         {/* Results */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[32px] bg-ink p-7 text-white sm:col-span-2 md:p-9">
+          <div className="rounded-[32px] bg-ink p-6 text-white sm:col-span-2 md:p-9">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm text-white/60">Your BMI</p>
@@ -213,7 +213,7 @@ export default function Calculator() {
             </div>
           </div>
 
-          <div className="rounded-[32px] border border-line bg-card p-7">
+          <div className="rounded-[32px] border border-line bg-card p-6 md:p-7">
             <p className="text-sm text-muted">Maintenance</p>
             <p className="mt-2 font-display text-4xl font-semibold tabular-nums">
               <Num value={maintenance} />
@@ -222,7 +222,7 @@ export default function Calculator() {
             <p className="mt-2 text-xs text-muted">Calories to stay at your current weight</p>
           </div>
 
-          <div className="rounded-[32px] bg-red p-7 text-white">
+          <div className="rounded-[32px] bg-red p-6 text-white md:p-7">
             <p className="text-sm text-white/75">Target for “{g.label}”</p>
             <p className="mt-2 font-display text-4xl font-semibold tabular-nums">
               <Num value={target} />
@@ -233,7 +233,7 @@ export default function Calculator() {
             </p>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-[32px] border border-line bg-card p-7 sm:col-span-2 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-[32px] border border-line bg-card p-6 sm:col-span-2 sm:flex-row sm:items-center md:p-7">
             <div className="flex gap-10">
               <div>
                 <p className="text-sm text-muted">Protein / day</p>
@@ -249,7 +249,7 @@ export default function Calculator() {
                 </motion.p>
               </div>
             </div>
-            <PillButton variant="dark" onClick={() => scrollToId("trial")}>
+            <PillButton variant="dark" onClick={() => scrollToId("trial")} className="max-sm:justify-between">
               Get a coach plan
             </PillButton>
           </div>

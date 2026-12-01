@@ -52,7 +52,7 @@ export default function Header() {
         initial={{ y: -80, opacity: 0 }}
         animate={ready ? { y: 0, opacity: 1 } : undefined}
         transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3"
+        className="fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-3 md:px-3"
       >
         <motion.div
           layout
@@ -108,7 +108,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Get directions to Iron Addicts"
-              className="group flex h-10 items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3 text-[14px] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white sm:px-4"
+              className="group flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 text-[14px] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white lg:w-auto lg:px-4"
             >
               <MapPin className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110" />
               <span className="hidden lg:inline">Get directions</span>

@@ -31,9 +31,9 @@ export default function Trial() {
   const radius = useTransform(scrollYProgress, [0, 1], [56, 28]);
 
   return (
-    <footer ref={ref} id="trial" className="px-2 pb-2 md:px-3 md:pb-3">
+    <footer ref={ref} id="trial" className="px-4 pb-4 md:px-3 md:pb-3">
       <motion.div style={{ scale, borderRadius: radius }} className="overflow-hidden bg-red text-white">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 py-16 md:gap-14 md:px-10 md:py-28 lg:grid-cols-2">
           <div>
             <p className="text-sm text-white/70">Free trial · No commitment</p>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,6vw,5.8rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em]">
@@ -113,7 +113,7 @@ export default function Trial() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+        <div className="mx-auto max-w-[1440px] px-6 md:px-10">
           <div className="grid gap-8 border-t border-white/20 py-12 md:grid-cols-2 lg:grid-cols-[1fr_1.5fr_1fr_1.4fr]">
             <div className="flex items-center gap-3">
               <span className="relative h-14 w-14 overflow-hidden rounded-full bg-ink">
@@ -143,20 +143,20 @@ export default function Trial() {
           </div>
         </div>
 
-        <div className="overflow-hidden px-3">
+        <div className="overflow-hidden px-6 md:px-3">
           <motion.p
             initial={{ y: "60%" }}
             whileInView={{ y: "0%" }}
             viewport={{ once: true }}
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="select-none whitespace-nowrap text-center font-display text-[11.2vw] font-bold uppercase leading-[0.8] tracking-[-0.06em] text-white/95"
+            className="select-none whitespace-nowrap text-center font-display text-[9.2vw] font-bold md:text-[11.2vw] uppercase leading-[0.8] tracking-[-0.06em] text-white/95"
           >
             Iron Addicts
           </motion.p>
         </div>
-        <div className="flex flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/70 md:flex-row md:px-10">
+        <div className="flex flex-col items-center justify-between gap-3 px-6 py-6 text-xs text-white/70 md:flex-row md:px-10">
           <span>© Iron Addicts Unisex Gym</span>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <a href={gym.phoneHref} className="hover:text-white">Call</a>
             <a href={gym.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
             <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Google reviews</a>

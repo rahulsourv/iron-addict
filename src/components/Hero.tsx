@@ -137,11 +137,11 @@ export default function Hero() {
               <span className="text-muted">· {gym.reviews} Google reviews</span>
             </a>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <PillButton variant="red" onClick={() => scrollToId("trial")}>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <PillButton variant="red" onClick={() => scrollToId("trial")} className="max-sm:w-full max-sm:justify-between">
               Book a free trial
             </PillButton>
-            <PillButton variant="light" onClick={() => scrollToId("finder")}>
+            <PillButton variant="light" onClick={() => scrollToId("finder")} className="max-sm:w-full max-sm:justify-between">
               Find your program
             </PillButton>
           </div>

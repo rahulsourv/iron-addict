@@ -28,16 +28,17 @@ export default function Programs() {
       // which made ScrollTrigger compute wrong start/end values.
       const markers = gsap.utils.toArray<HTMLElement>("[data-marker]");
       const cards = gsap.utils.toArray<HTMLElement>("[data-stack]");
+      const mm = gsap.matchMedia();
       cards.forEach((card, i) => {
         const tl = { trigger: markers[i + 1], start: "top bottom", end: "top 15%", scrub: true };
-        if (i < cards.length - 1) {
+        if (i < cards.length - 1) mm.add("(min-width: 768px)", () => {
           gsap.fromTo(
             card.querySelector("[data-inner]"),
             { scale: 1, rotate: 0 },
             { scale: 0.92, rotate: i % 2 ? 1.2 : -1.2, ease: "none", scrollTrigger: tl }
           );
           gsap.fromTo(card.querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.45, ease: "none", scrollTrigger: tl });
-        }
+        });
         gsap.fromTo(
           card.querySelector("[data-photo]"),
           { scale: 1.25 },
@@ -49,13 +50,14 @@ export default function Programs() {
         );
       });
       ScrollTrigger.refresh();
+      return () => mm.revert();
     },
     { scope: root }
   );
 
   return (
     <section id="programs" ref={root} className="relative mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:pb-32">
-      <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
+      <div className="mb-12 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
         <div className="max-w-3xl">
           <Eyebrow n="03">Programs</Eyebrow>
           <SplitHeading
@@ -75,19 +77,19 @@ export default function Programs() {
             <div data-marker aria-hidden className="h-0" />
             <div
               data-stack
-              className="sticky mb-6 md:mb-10"
+              className="mb-4 max-md:last:mb-0 md:sticky md:mb-10"
               style={{ top: `calc(12vh + ${i * 14}px)` }}
             >
               <article
                 data-inner
                 className={`relative grid origin-top overflow-hidden rounded-[32px] will-change-transform md:h-[76vh] md:grid-cols-2 ${t.card}`}
               >
-                <div className="flex flex-col p-7 md:p-12">
+                <div className="flex flex-col p-6 md:p-12">
                   <div className="flex items-center justify-between">
                     <span className={`rounded-full border px-3 py-1 text-xs ${t.chip}`}>Program {s.no}</span>
                     <span className={`text-sm ${t.muted}`}>{s.no} / 06</span>
                   </div>
-                  <h3 className="mt-10 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto">
+                  <h3 className="mt-8 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto">
                     {s.title}
                   </h3>
                   <p className="serif-i mt-3 text-2xl md:text-3xl">{s.tagline}</p>
@@ -100,12 +102,12 @@ export default function Programs() {
                     ))}
                   </ul>
                   <div className="mt-8">
-                    <PillButton variant={t.btn} onClick={() => scrollToId("trial")}>
+                    <PillButton variant={t.btn} onClick={() => scrollToId("trial")} className="max-sm:w-full max-sm:justify-between">
                       Start {s.title}
                     </PillButton>
                   </div>
                 </div>
-                <div className="relative h-72 overflow-hidden md:m-3 md:h-auto md:rounded-[24px]">
+                <div className="relative h-56 overflow-hidden max-md:order-first sm:h-72 md:m-3 md:h-auto md:rounded-[24px]">
                   <div data-photo className="absolute inset-0">
                     <Image src={img(s.photo)} alt={s.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   </div>

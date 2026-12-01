@@ -8,9 +8,9 @@ import { Eyebrow, MaskImage, Reveal, SplitHeading } from "./ui";
 /** Dark bento grid for the lifestyle-disorder program, with self-drawing trend lines. */
 export default function Health() {
   return (
-    <section className="bg-ink py-28 text-white md:py-40">
+    <section className="bg-ink py-24 text-white md:py-40">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <div className="mb-14 grid gap-8 md:grid-cols-[220px_1fr]">
+        <div className="mb-12 grid gap-6 md:mb-14 md:grid-cols-[220px_1fr] md:gap-8">
           <Eyebrow n="05" light>
             Lifestyle disorders
           </Eyebrow>
@@ -22,10 +22,10 @@ export default function Health() {
         </div>
 
         <div className="grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-4">
-          <div className="relative overflow-hidden rounded-[28px] md:col-span-2 md:row-span-2">
+          <div className="relative overflow-hidden rounded-[28px] max-md:min-h-[400px] md:col-span-2 md:row-span-2">
             <MaskImage id={photos.coach} alt="Coach guiding a member" className="absolute inset-0 h-full" sizes="50vw" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-9">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs backdrop-blur">
                 <Stethoscope className="h-3.5 w-3.5" /> Works alongside your doctor
               </span>
