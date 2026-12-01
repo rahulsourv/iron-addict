@@ -1,0 +1,33 @@
+import SmoothScroll from "@/components/SmoothScroll";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Programs from "@/components/Programs";
+import Finder from "@/components/Finder";
+import Health from "@/components/Health";
+import Calculator from "@/components/Calculator";
+import Pricing from "@/components/Pricing";
+import Reviews from "@/components/Reviews";
+import Faq from "@/components/Faq";
+import Trial from "@/components/Trial";
+
+export default function Home() {
+  return (
+    <>
+      <SmoothScroll />
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Programs />
+        <Finder />
+        <Health />
+        <Calculator />
+        <Pricing />
+        <Reviews />
+        <Faq />
+      </main>
+      <Trial />
+    </>
+  );
+}

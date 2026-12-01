@@ -1,0 +1,122 @@
+"use client";
+
+import Image from "next/image";
+import { Fragment, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { Check } from "lucide-react";
+import { img, services } from "@/lib/data";
+import { Eyebrow, PillButton, SplitHeading } from "./ui";
+import { scrollToId } from "./SmoothScroll";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const tones = {
+  light: { card: "bg-card text-ink", muted: "text-muted", chip: "border-line", btn: "dark" as const },
+  dark: { card: "bg-ink text-white", muted: "text-white/60", chip: "border-white/20", btn: "light" as const },
+  red: { card: "bg-red text-white", muted: "text-white/75", chip: "border-white/30", btn: "light" as const },
+};
+
+/** Sticky stacking cards: each card pins and gets pushed back as the next slides over it. */
+export default function Programs() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      // Triggers use the non-sticky markers: sticky elements report their stuck position,
+      // which made ScrollTrigger compute wrong start/end values.
+      const markers = gsap.utils.toArray<HTMLElement>("[data-marker]");
+      const cards = gsap.utils.toArray<HTMLElement>("[data-stack]");
+      cards.forEach((card, i) => {
+        const tl = { trigger: markers[i + 1], start: "top bottom", end: "top 15%", scrub: true };
+        if (i < cards.length - 1) {
+          gsap.fromTo(
+            card.querySelector("[data-inner]"),
+            { scale: 1, rotate: 0 },
+            { scale: 0.92, rotate: i % 2 ? 1.2 : -1.2, ease: "none", scrollTrigger: tl }
+          );
+          gsap.fromTo(card.querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.45, ease: "none", scrollTrigger: tl });
+        }
+        gsap.fromTo(
+          card.querySelector("[data-photo]"),
+          { scale: 1.25 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: { trigger: markers[i], start: "top bottom", end: "top 15%", scrub: true },
+          }
+        );
+      });
+      ScrollTrigger.refresh();
+    },
+    { scope: root }
+  );
+
+  return (
+    <section id="programs" ref={root} className="relative mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:pb-32">
+      <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
+        <div className="max-w-3xl">
+          <Eyebrow n="02">Programs</Eyebrow>
+          <SplitHeading
+            text="Six ways to get addicted."
+            italic={["addicted."]}
+            className="mt-6 font-display text-[clamp(2.2rem,5.6vw,5.4rem)] font-semibold uppercase leading-[1] tracking-[-0.04em]"
+          />
+        </div>
+        <p className="max-w-sm text-muted">Every program is coached, measured and built around one person — you.</p>
+      </div>
+
+      <div className="relative">
+        {services.map((s, i) => {
+          const t = tones[s.tone];
+          return (
+            <Fragment key={s.id}>
+            <div data-marker aria-hidden className="h-0" />
+            <div
+              data-stack
+              className="sticky mb-6 md:mb-10"
+              style={{ top: `calc(12vh + ${i * 14}px)` }}
+            >
+              <article
+                data-inner
+                className={`relative grid origin-top overflow-hidden rounded-[32px] will-change-transform md:h-[76vh] md:grid-cols-2 ${t.card}`}
+              >
+                <div className="flex flex-col p-7 md:p-12">
+                  <div className="flex items-center justify-between">
+                    <span className={`rounded-full border px-3 py-1 text-xs ${t.chip}`}>Program {s.no}</span>
+                    <span className={`text-sm ${t.muted}`}>{s.no} / 06</span>
+                  </div>
+                  <h3 className="mt-10 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto">
+                    {s.title}
+                  </h3>
+                  <p className="serif-i mt-3 text-2xl md:text-3xl">{s.tagline}</p>
+                  <p className={`mt-5 max-w-md text-[15px] leading-relaxed ${t.muted}`}>{s.blurb}</p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {s.points.map((p) => (
+                      <li key={p} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] ${t.chip}`}>
+                        <Check className="h-3.5 w-3.5" /> {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8">
+                    <PillButton variant={t.btn} onClick={() => scrollToId("trial")}>
+                      Start {s.title}
+                    </PillButton>
+                  </div>
+                </div>
+                <div className="relative h-72 overflow-hidden md:m-3 md:h-auto md:rounded-[24px]">
+                  <div data-photo className="absolute inset-0">
+                    <Image src={img(s.photo)} alt={s.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                  </div>
+                </div>
+                <div data-shade aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
+              </article>
+            </div>
+            </Fragment>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
