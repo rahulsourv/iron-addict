@@ -28,17 +28,16 @@ export default function Programs() {
       // which made ScrollTrigger compute wrong start/end values.
       const markers = gsap.utils.toArray<HTMLElement>("[data-marker]");
       const cards = gsap.utils.toArray<HTMLElement>("[data-stack]");
-      const mm = gsap.matchMedia();
       cards.forEach((card, i) => {
         const tl = { trigger: markers[i + 1], start: "top bottom", end: "top 15%", scrub: true };
-        if (i < cards.length - 1) mm.add("(min-width: 768px)", () => {
+        if (i < cards.length - 1) {
           gsap.fromTo(
             card.querySelector("[data-inner]"),
             { scale: 1, rotate: 0 },
             { scale: 0.92, rotate: i % 2 ? 1.2 : -1.2, ease: "none", scrollTrigger: tl }
           );
           gsap.fromTo(card.querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.45, ease: "none", scrollTrigger: tl });
-        });
+        }
         gsap.fromTo(
           card.querySelector("[data-photo]"),
           { scale: 1.25 },
@@ -50,7 +49,6 @@ export default function Programs() {
         );
       });
       ScrollTrigger.refresh();
-      return () => mm.revert();
     },
     { scope: root }
   );
@@ -77,37 +75,41 @@ export default function Programs() {
             <div data-marker aria-hidden className="h-0" />
             <div
               data-stack
-              className="mb-4 max-md:last:mb-0 md:sticky md:mb-10"
-              style={{ top: `calc(12vh + ${i * 14}px)` }}
+              // Phones: sit just under the header with a tighter peek; desktop keeps the 12vh offset.
+              className="sticky top-[calc(4.75rem+var(--i)*6px)] mb-4 md:top-[calc(12vh+var(--i)*14px)] md:mb-10"
+              style={{ "--i": i } as React.CSSProperties}
             >
+              {/* Phones: card fills the screen below the header so the whole card is visible while
+                  stacked; the photo absorbs whatever height the text doesn't need. */}
               <article
                 data-inner
-                className={`relative grid origin-top overflow-hidden rounded-[32px] will-change-transform md:h-[76vh] md:grid-cols-2 ${t.card}`}
+                className={`relative flex h-[calc(100svh-7.5rem)] origin-top flex-col overflow-hidden rounded-[32px] will-change-transform md:grid md:h-[76vh] md:grid-cols-2 ${t.card}`}
               >
-                <div className="flex flex-col p-6 md:p-12">
+                <div className="flex shrink-0 flex-col p-6 md:p-12">
                   <div className="flex items-center justify-between">
                     <span className={`rounded-full border px-3 py-1 text-xs ${t.chip}`}>Program {s.no}</span>
                     <span className={`text-sm ${t.muted}`}>{s.no} / 06</span>
                   </div>
-                  <h3 className="mt-8 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto">
+                  <h3 className="mt-6 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto">
                     {s.title}
                   </h3>
-                  <p className="serif-i mt-3 text-2xl md:text-3xl">{s.tagline}</p>
-                  <p className={`mt-5 max-w-md text-[15px] leading-relaxed ${t.muted}`}>{s.blurb}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <p className="serif-i mt-2 text-2xl md:mt-3 md:text-3xl">{s.tagline}</p>
+                  <p className={`mt-4 max-w-md text-[14px] leading-relaxed md:mt-5 md:text-[15px] ${t.muted}`}>{s.blurb}</p>
+                  {/* Dropped on short phones so the card still fits the screen with a photo. */}
+                  <ul className="mt-5 flex flex-wrap gap-2 max-md:[@media(max-height:720px)]:hidden md:mt-6">
                     {s.points.map((p) => (
                       <li key={p} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] ${t.chip}`}>
                         <Check className="h-3.5 w-3.5" /> {p}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8">
+                  <div className="mt-6 md:mt-8">
                     <PillButton variant={t.btn} onClick={() => scrollToId("trial")} className="max-sm:w-full max-sm:justify-between">
                       Start {s.title}
                     </PillButton>
                   </div>
                 </div>
-                <div className="relative h-56 overflow-hidden max-md:order-first sm:h-72 md:m-3 md:h-auto md:rounded-[24px]">
+                <div className="relative order-first min-h-0 flex-1 overflow-hidden md:order-none md:m-3 md:rounded-[24px]">
                   <div data-photo className="absolute inset-0">
                     <Image src={img(s.photo)} alt={s.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   </div>
