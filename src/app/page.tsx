@@ -2,6 +2,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Coach from "@/components/Coach";
 import Programs from "@/components/Programs";
 import Finder from "@/components/Finder";
 import Health from "@/components/Health";
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Coach />
         <Programs />
         <Finder />
         <Health />

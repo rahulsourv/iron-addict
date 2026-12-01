@@ -30,7 +30,7 @@ export default function Pricing() {
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="mb-14 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <Eyebrow n="06">Membership</Eyebrow>
+            <Eyebrow n="07">Membership</Eyebrow>
             <SplitHeading
               text="Simple pricing. Serious results."
               italic={["Serious"]}

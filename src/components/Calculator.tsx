@@ -141,7 +141,7 @@ export default function Calculator() {
     <section id="calculator" className="mx-auto max-w-[1440px] px-4 py-28 md:px-8 md:py-36">
       <div className="mb-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <Eyebrow n="05">Know your numbers</Eyebrow>
+          <Eyebrow n="06">Know your numbers</Eyebrow>
           <SplitHeading
             text="Your body, by the numbers."
             italic={["numbers."]}
@@ -149,7 +149,7 @@ export default function Calculator() {
           />
         </div>
         <p className="max-w-sm text-muted">
-          Move the sliders. Get your BMI, daily calories and protein target instantly — the same numbers our coaches start from.
+          Move the sliders. Get your BMI, daily calories and protein target instantly — the same numbers the head coach starts from.
         </p>
       </div>
 

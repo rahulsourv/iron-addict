@@ -11,6 +11,8 @@
   --color-line: rgba(17, 17, 17, 0.12);
   --color-red: #d9261c;
   --color-red-2: #b81d14;
+  --color-flame: #ff3b2f;
+  --color-hv: #ffb300;
 
   --font-display: var(--font-unbounded), system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;

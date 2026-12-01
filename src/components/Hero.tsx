@@ -6,8 +6,7 @@ import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Clock, Dumbbell, Users } from "lucide-react";
-import { img, photos } from "@/lib/data";
+import { gym, img, MAPS_URL, photos } from "@/lib/data";
 import { PillButton } from "./ui";
 import { scrollToId } from "./SmoothScroll";
 
@@ -44,9 +43,24 @@ function Pill({ id, d }: { id: string; d: number }) {
 }
 
 const chips = [
-  { icon: Clock, title: "Open 5 AM – 11 PM", sub: "Mon to Sat", pos: "left-[4%] top-[12%] md:left-[9%]" },
-  { icon: Dumbbell, title: "6 coached programs", sub: "Strength to health", pos: "right-[4%] top-[34%] md:right-[9%]" },
-  { icon: Users, title: "Unisex floor", sub: "Everyone welcome", pos: "left-[6%] bottom-[14%] md:left-[14%]" },
+  {
+    title: "Open 7 days a week",
+    sub: "Morning & evening batches",
+    pos: "left-[4%] top-[12%] md:left-[8%]",
+    align: "left",
+  },
+  {
+    title: "6 coached programs",
+    sub: "From strength to health",
+    pos: "right-[4%] top-[34%] md:right-[8%]",
+    align: "right",
+  },
+  {
+    title: "Unisex floor",
+    sub: "Everyone welcome",
+    pos: "left-[6%] bottom-[16%] md:left-[14%]",
+    align: "left",
+  },
 ];
 
 export default function Hero() {
@@ -74,21 +88,8 @@ export default function Hero() {
   });
 
   return (
-    <section id="top" className="relative pt-28 md:pt-36">
+    <section id="top" className="relative pt-32 md:pt-40">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-white/60 px-3 py-1.5 text-[13px]"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
-          </span>
-          Unisex gym · Now enrolling
-        </motion.div>
-
         <h1 className="font-display text-[clamp(2.3rem,7.6vw,7.8rem)] font-semibold uppercase leading-[0.98] tracking-[-0.04em]">
           <span className="sr-only">Lift heavy. Live longer. Stay addicted.</span>
           <span aria-hidden className="block">
@@ -116,10 +117,22 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1, ease }}
           className="mt-10 flex flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-end md:justify-between"
         >
-          <p className="max-w-md text-[17px] leading-relaxed text-muted">
-            Powerlifting, bodybuilding, fat loss and programs for diabetes, cholesterol, PCOD &amp; PCOS — coached by
-            people who live under the bar.
-          </p>
+          <div>
+            <p className="max-w-md text-[17px] leading-relaxed text-muted">
+              Powerlifting, bodybuilding, fat loss and programs for diabetes, cholesterol, PCOD &amp; PCOS — coached personally by
+              the owner, a lifter who lives under the bar.
+            </p>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm shadow-sm transition-shadow hover:shadow-md"
+            >
+              <span className="text-red">★★★★★</span>
+              <span className="font-semibold">{gym.rating}</span>
+              <span className="text-muted">· {gym.reviews} Google reviews</span>
+            </a>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <PillButton variant="red" onClick={() => scrollToId("trial")}>
               Book a free trial
@@ -150,35 +163,47 @@ export default function Hero() {
               />
             </div>
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/10 to-ink/30" />
 
+          {/* Three editorial call-outs in red */}
           {chips.map((c, i) => (
             <motion.div
               key={c.title}
-              initial={{ opacity: 0, y: 30, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial="hidden"
+              whileInView="show"
               viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.3 + i * 0.15, ease }}
+              transition={{ staggerChildren: 0.1, delayChildren: 0.3 + i * 0.2 }}
               className={`absolute hidden sm:block ${c.pos}`}
             >
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 5 + i, repeat: Infinity, ease: "easeInOut" }}
-                className="flex items-center gap-3 rounded-2xl bg-white/80 p-2.5 pr-5 shadow-xl backdrop-blur-md"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
+                className={`max-w-[26rem] text-flame [text-shadow:0_2px_18px_rgba(0,0,0,0.55)] ${
+                  c.align === "right" ? "text-right" : ""
+                }`}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white">
-                  <c.icon className="h-4 w-4" />
+                <span className="block overflow-hidden">
+                  <motion.span
+                    variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
+                    transition={{ duration: 0.9, ease }}
+                    className="block font-display text-[clamp(2.1rem,3.4vw,3.6rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]"
+                  >
+                    {c.title}
+                  </motion.span>
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold">{c.title}</span>
-                  <span className="block text-xs text-muted">{c.sub}</span>
-                </span>
+                <motion.span
+                  variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }}
+                  transition={{ duration: 0.8 }}
+                  className="serif-i mt-2 block text-2xl font-medium text-flame/90 md:text-3xl"
+                >
+                  {c.sub}
+                </motion.span>
               </motion.div>
             </motion.div>
           ))}
 
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white md:p-10">
-            <p className="font-display text-[11px] uppercase tracking-[0.2em] opacity-80">Est. — Iron Addicts</p>
+            <p className="font-display text-[11px] uppercase tracking-[0.2em] opacity-80">{gym.shortAddress}</p>
             <p className="serif-i max-w-xs text-right text-2xl leading-tight md:text-4xl">
               Discipline over motivation.
             </p>

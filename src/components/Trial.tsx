@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { Check, Clock, MapPin, Phone } from "lucide-react";
-import { services } from "@/lib/data";
+import { gym, MAPS_URL, services } from "@/lib/data";
 import { PillButton } from "./ui";
 import { scrollToId } from "./SmoothScroll";
 
@@ -40,7 +40,7 @@ export default function Trial() {
               Your first session is <span className="serif-i text-[1.1em] text-ink">on us.</span>
             </h2>
             <ul className="mt-10 space-y-3 text-white/85">
-              {["Movement screen & body-composition scan", "A full workout with a coach", "A program recommendation"].map((t) => (
+              {["Movement screen & body-composition scan", "A full workout with the head coach", "A program recommendation"].map((t) => (
                 <li key={t} className="flex items-center gap-3">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-red">
                     <Check className="h-3.5 w-3.5" />
@@ -69,7 +69,7 @@ export default function Trial() {
                     <Check className="h-9 w-9" />
                   </motion.span>
                   <h3 className="mt-6 font-display text-3xl font-semibold uppercase">Booked in.</h3>
-                  <p className="mt-2 text-white/80">A coach will call you within 24 hours.</p>
+                  <p className="mt-2 text-white/80">The coach will call you within 24 hours.</p>
                 </motion.div>
               ) : (
                 <motion.form
@@ -105,7 +105,7 @@ export default function Trial() {
                     </div>
                   </div>
                   <PillButton type="submit" variant="light" className="w-full justify-between">
-                    Book my free session
+                    Book my session
                   </PillButton>
                 </motion.form>
               )}
@@ -114,7 +114,7 @@ export default function Trial() {
         </div>
 
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-          <div className="grid gap-8 border-t border-white/20 py-12 md:grid-cols-4">
+          <div className="grid gap-8 border-t border-white/20 py-12 md:grid-cols-2 lg:grid-cols-[1fr_1.5fr_1fr_1.4fr]">
             <div className="flex items-center gap-3">
               <span className="relative h-14 w-14 overflow-hidden rounded-full bg-ink">
                 <Image src="/images/logo.webp" alt="Iron Addicts logo" fill sizes="56px" className="scale-110 object-cover" />
@@ -124,9 +124,22 @@ export default function Trial() {
                 <span className="block text-xs font-normal normal-case text-white/70">Unisex Gym</span>
               </span>
             </div>
-            <p className="flex gap-3 text-sm text-white/85"><MapPin className="h-4 w-4 shrink-0" /> Gym address, City — PIN</p>
-            <p className="flex gap-3 text-sm text-white/85"><Phone className="h-4 w-4 shrink-0" /> +91 00000 00000</p>
-            <p className="flex gap-3 text-sm text-white/85"><Clock className="h-4 w-4 shrink-0" /> Mon–Sat 5 AM – 11 PM</p>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-sm leading-relaxed text-white/85 hover:text-white">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {gym.address}
+            </a>
+            <a href={gym.phoneHref} className="flex gap-3 text-sm text-white/85 hover:text-white">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0" /> {gym.phone}
+            </a>
+            <div className="flex gap-3 text-sm text-white/85">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0" />
+              <span className="space-y-1">
+                {gym.hours.map((h) => (
+                  <span key={h.days} className="block">
+                    <span className="font-medium text-white">{h.days}</span> · {h.time}
+                  </span>
+                ))}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -144,9 +157,9 @@ export default function Trial() {
         <div className="flex flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/70 md:flex-row md:px-10">
           <span>© Iron Addicts Unisex Gym</span>
           <div className="flex gap-5">
-            <a href="#" className="hover:text-white">Instagram</a>
-            <a href="#" className="hover:text-white">YouTube</a>
-            <a href="#" className="hover:text-white">WhatsApp</a>
+            <a href={gym.phoneHref} className="hover:text-white">Call</a>
+            <a href={gym.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Google reviews</a>
             <button onClick={() => scrollToId("top")} className="hover:text-white">Back to top ↑</button>
           </div>
         </div>

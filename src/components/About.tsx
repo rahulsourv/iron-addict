@@ -5,19 +5,19 @@ import { animate, useInView } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { photos } from "@/lib/data";
+import { gym, photos } from "@/lib/data";
 import { Eyebrow, MaskImage, Reveal, SplitHeading } from "./ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Placeholder figures — replace with the gym's real numbers.
+// Rating and review count from the gym's Google listing.
 const stats = [
-  { v: 1200, s: "+", l: "Members trained" },
-  { v: 15, s: "", l: "Certified coaches" },
-  { v: 6, s: "", l: "Specialised programs" },
+  { v: gym.rating, s: "★", l: "Google rating", d: 1 },
+  { v: gym.reviews, s: "+", l: "Google reviews", d: 0 },
+  { v: 7, s: "", l: "Days a week open", d: 0 },
 ];
 
-function Count({ v, s }: { v: number; s: string }) {
+function Count({ v, s, d = 0 }: { v: number; s: string; d?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   useEffect(() => {
@@ -25,10 +25,10 @@ function Count({ v, s }: { v: number; s: string }) {
     const c = animate(0, v, {
       duration: 2,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (x) => ref.current && (ref.current.textContent = Math.round(x).toLocaleString("en-IN") + s),
+      onUpdate: (x) => ref.current && (ref.current.textContent = x.toFixed(d) + s),
     });
     return () => c.stop();
-  }, [inView, v, s]);
+  }, [inView, v, s, d]);
   return <span ref={ref}>0{s}</span>;
 }
 
@@ -43,15 +43,15 @@ const features = [
   {
     photo: photos.rack,
     tag: "Coaching",
-    title: "Coaches on the floor",
-    text: "Certified coaches during every open hour — form checks, spotting and program tweaks, not just a front desk.",
+    title: "Coached by the owner",
+    text: "The owner coaches the floor personally — form checks, spotting and program tweaks, not just a front desk.",
     speed: "0.6",
   },
   {
     photo: photos.women,
     tag: "Unisex",
     title: "One floor, one standard",
-    text: "Chasing a 250kg deadlift or a normal HbA1c, you get the same attention. Women's strength sessions every Tuesday.",
+    text: "Chasing a 250kg deadlift or a normal HbA1c, you get the same attention.",
     speed: "0.35",
   },
 ];
@@ -84,7 +84,7 @@ export default function About() {
             {stats.map((s, i) => (
               <Reveal key={s.l} delay={i * 0.1}>
                 <p className="font-display text-[clamp(1.8rem,4vw,3.6rem)] font-semibold tracking-tight">
-                  <Count v={s.v} s={s.s} />
+                  <Count v={s.v} s={s.s} d={s.d} />
                 </p>
                 <p className="mt-1 text-sm text-muted">{s.l}</p>
               </Reveal>

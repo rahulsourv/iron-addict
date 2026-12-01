@@ -2,17 +2,31 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { MapPin, Menu, X } from "lucide-react";
+import { HV_PROTEIN_URL, MAPS_URL } from "@/lib/data";
 import { scrollToId } from "./SmoothScroll";
 
 const links = [
   { id: "programs", label: "Programs" },
-  { id: "finder", label: "Find yours" },
+  { id: "coach", label: "Coach" },
   { id: "calculator", label: "Calculator" },
   { id: "pricing", label: "Pricing" },
   { id: "faq", label: "FAQ" },
 ];
+
+/** Small protein-tub glyph for the HV Protein link. */
+function ProteinTubIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <rect x="5" y="2.5" width="14" height="4" rx="1.2" fill="#111" />
+      <path d="M5.5 7.5h13l-.9 12.6a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4Z" fill="#111" />
+      <rect x="8.2" y="10.5" width="7.6" height="6.5" rx="1" fill="#ffb300" />
+      <path d="M10 13.7h4" stroke="#111" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Header() {
   const [compact, setCompact] = useState(false);
@@ -21,9 +35,13 @@ export default function Header() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setCompact(y > 80));
 
+  const router = useRouter();
+
+  // Scroll if the section is on this page; otherwise jump to it on the home page.
   const go = (id: string) => {
     setOpen(false);
-    scrollToId(id);
+    if (document.getElementById(id)) scrollToId(id);
+    else router.push(id === "top" ? "/" : `/#${id}`);
   };
 
   return (
@@ -39,7 +57,7 @@ export default function Header() {
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           className={`flex w-full items-center justify-between rounded-full transition-colors duration-500 ${
             compact
-              ? "max-w-[860px] bg-white/75 py-1.5 pl-1.5 pr-1.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+              ? "max-w-[1120px] bg-white/75 py-1.5 pl-1.5 pr-1.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl"
               : "max-w-[1440px] bg-transparent px-2 py-2"
           }`}
         >
@@ -70,9 +88,29 @@ export default function Header() {
                 <span className="relative">{l.label}</span>
               </button>
             ))}
+            <a
+              href={HV_PROTEIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => setHover(null)}
+              className="group ml-2 flex items-center gap-1.5 rounded-full bg-[#ffb300] py-1.5 pl-2.5 pr-4 text-[14px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(255,179,0,0.9)] transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <ProteinTubIcon className="h-5 w-5 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
+              HV Protein
+            </a>
           </nav>
 
           <div className="flex items-center gap-2">
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get directions to Iron Addicts"
+              className="group flex h-10 items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3 text-[14px] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white sm:px-4"
+            >
+              <MapPin className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110" />
+              <span className="hidden lg:inline">Get directions</span>
+            </a>
             <button
               onClick={() => go("trial")}
               className="hidden rounded-full bg-red px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-ink sm:block"
@@ -126,9 +164,31 @@ export default function Header() {
                   <span className="text-sm text-muted">0{i + 1}</span>
                 </motion.button>
               ))}
-              <button onClick={() => go("trial")} className="mt-6 w-full rounded-full bg-red py-4 font-medium text-white">
-                Book a free trial
-              </button>
+              <a
+                href={HV_PROTEIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="mt-3 flex w-full items-center justify-between rounded-2xl bg-[#ffb300] px-4 py-4 font-display text-2xl font-medium text-ink"
+              >
+                <span className="flex items-center gap-2">
+                  <ProteinTubIcon className="h-7 w-7" /> HV Protein
+                </span>
+                <span className="rounded-full bg-ink px-2 py-0.5 text-xs text-[#ffb300]">Shop ↗</span>
+              </a>
+              <div className="mt-6 grid grid-cols-2 gap-2">
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-4 font-medium"
+                >
+                  <MapPin className="h-4 w-4" /> Directions
+                </a>
+                <button onClick={() => go("trial")} className="rounded-full bg-red py-4 font-medium text-white">
+                  Free trial
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

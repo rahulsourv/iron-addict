@@ -57,7 +57,7 @@ export default function Programs() {
     <section id="programs" ref={root} className="relative mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:pb-32">
       <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
         <div className="max-w-3xl">
-          <Eyebrow n="02">Programs</Eyebrow>
+          <Eyebrow n="03">Programs</Eyebrow>
           <SplitHeading
             text="Six ways to get addicted."
             italic={["addicted."]}

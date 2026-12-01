@@ -11,7 +11,7 @@ export default function Health() {
     <section className="bg-ink py-28 text-white md:py-40">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="mb-14 grid gap-8 md:grid-cols-[220px_1fr]">
-          <Eyebrow n="04" light>
+          <Eyebrow n="05" light>
             Lifestyle disorders
           </Eyebrow>
           <SplitHeading

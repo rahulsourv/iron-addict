@@ -12,9 +12,9 @@ const serif = Instrument_Serif({
 const sans = Instrument_Sans({ variable: "--font-instrument-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Iron Addicts — Unisex Gym | Powerlifting, Bodybuilding & Fat Loss",
+  title: "Iron Addicts — Unisex Gym in Uttarpara | Powerlifting, Bodybuilding & Fat Loss",
   description:
-    "Iron Addicts Unisex Gym: powerlifting, strength training, natural & enhanced bodybuilding coaching, fat loss and lifestyle disorder programs for diabetes, cholesterol, PCOD & PCOS.",
+    "Iron Addicts Unisex Gym, Kotrung, Uttarpara (4.8★ on Google): powerlifting, strength training, natural & enhanced bodybuilding coaching, fat loss and lifestyle disorder programs for diabetes, cholesterol, PCOD & PCOS.",
   icons: { icon: "/images/logo.webp" },
 };
 

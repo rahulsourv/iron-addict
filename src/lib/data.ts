@@ -2,6 +2,24 @@
 export const img = (id: string, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+// Real details from the gym's Google Business listing (Iron Addict, Uttarpara).
+export const gym = {
+  address: "7, Dhrubesh Chatterjee Lane, beside Gouri Cinema Hall road, Kotrung, Uttarpara, West Bengal 712258",
+  shortAddress: "Kotrung, Uttarpara",
+  phone: "+91 97486 45839",
+  phoneHref: "tel:+919748645839",
+  whatsapp: "https://wa.me/919748645839",
+  rating: 4.8,
+  reviews: 152,
+  hours: [
+    { days: "Mon – Sat", time: "7:00 AM – 12:30 PM · 4:30 – 9:30 PM" },
+    { days: "Sunday", time: "9:00 – 11:00 AM" },
+  ],
+};
+
+// Opens the exact Google Maps place (and its reviews).
+export const MAPS_URL = "https://maps.google.com/?cid=4636429598983000560";
+
 export const photos = {
   heroMain: "1550345332-09e3ac987658",
   pillA: "1517963879433-6ad2b056d712",
@@ -151,7 +169,7 @@ export const plans = [
     name: "Coached",
     monthly: 3999,
     note: "Most members choose this",
-    features: ["Everything in Starter", "Program for your discipline", "Nutrition blueprint", "Bi-weekly coach check-ins"],
+    features: ["Everything in Starter", "Program for your discipline", "Nutrition blueprint", "Bi-weekly check-ins with the coach"],
     featured: true,
   },
   {
@@ -169,7 +187,7 @@ export const reviews = [
   { name: "Sneha D.", tag: "Fat loss", text: "No crash diets, no burnout. Down 18kg and stronger than I've ever been." },
   { name: "Vikram R.", tag: "Diabetes", text: "HbA1c from 8.1 to 6.2 in five months. My doctor asked which gym I go to." },
   { name: "Neha P.", tag: "Strength", text: "As a woman lifting for the first time, I never once felt out of place here." },
-  { name: "Karan J.", tag: "Enhanced BB", text: "The only coaches I've met who take bloodwork as seriously as training." },
+  { name: "Karan J.", tag: "Enhanced BB", text: "The only coach I've met who takes bloodwork as seriously as training." },
   { name: "Ananya G.", tag: "PCOD", text: "Energy is back, skin cleared, weight steady. It's a lifestyle now, not a program." },
   { name: "Sahil T.", tag: "Cholesterol", text: "LDL down 40 points without meds increasing. Lifting is my medicine." },
 ];
@@ -177,11 +195,11 @@ export const reviews = [
 export const faqs = [
   {
     q: "Is Iron Addicts beginner friendly?",
-    a: "Completely. Every new member gets an assessment and a starter program, and coaches are on the floor during all hours.",
+    a: "Completely. Every new member gets an assessment and a starter program, and the head coach is on the floor during training hours.",
   },
   {
     q: "Is it really a unisex gym?",
-    a: "Yes — one floor, one standard of respect. We also run women-only strength sessions on Tuesdays.",
+    a: "Yes — one floor, one standard of respect for everyone, whether you're lifting for the first time or prepping for a meet.",
   },
   {
     q: "Do you work with my doctor for diabetes, cholesterol or PCOS?",
@@ -193,6 +211,21 @@ export const faqs = [
   },
   {
     q: "What does the free trial include?",
-    a: "A full session with a coach: movement screen, body-composition scan and a workout matched to your goal.",
+    a: "A full session with the head coach: movement screen, body-composition scan and a workout matched to your goal.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Owner & head coach.
+export const coach = {
+  name: "Suvodip Ghosh",
+  role: "Owner & Head Coach",
+  photo: "/images/coach.webp" as string,
+  specialties: ["Powerlifting", "Bodybuilding", "PCOD & PCOS", "Fat loss"],
+  // From the owner's own Google Business post.
+  quote: "Best in PCOD, PCOS and fat loss. Bodybuilding is our strongest part — and in powerlifting, we make champions.",
+};
+
+// ---------------------------------------------------------------------------
+// The gym's own supplement store (HV Nutrition) lives on a separate site.
+export const HV_PROTEIN_URL = "https://hv-nutrition.vercel.app/";

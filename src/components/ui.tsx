@@ -90,21 +90,25 @@ export function MaskImage({
   delay?: number;
 }) {
   return (
+    // The unclipped outer box is what gets observed; a fully clipped element never registers as in view.
     <motion.div
       className={`relative overflow-hidden ${className}`}
-      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 1.3, delay, ease: [0.76, 0, 0.24, 1] }}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.15 }}
     >
       <motion.div
         className="absolute inset-0"
-        initial={{ scale: 1.3 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.8, delay, ease }}
+        variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
+        transition={{ duration: 1.3, delay, ease: [0.76, 0, 0.24, 1] }}
       >
-        <Image src={img(id)} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <motion.div
+          className="absolute inset-0"
+          variants={{ hidden: { scale: 1.3 }, show: { scale: 1 } }}
+          transition={{ duration: 1.8, delay, ease }}
+        >
+          <Image src={img(id)} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        </motion.div>
       </motion.div>
     </motion.div>
   );

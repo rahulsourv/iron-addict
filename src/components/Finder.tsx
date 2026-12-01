@@ -56,7 +56,7 @@ export default function Finder() {
       <div className="dot-bg relative overflow-hidden rounded-[36px] border border-line bg-card p-6 md:p-14">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <Eyebrow n="03">Program finder</Eyebrow>
+            <Eyebrow n="04">Program finder</Eyebrow>
             <SplitHeading
               text="Not sure where to start? Ask the bar."
               italic={["Ask"]}
