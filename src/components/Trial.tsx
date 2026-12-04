@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Check, Clock, MapPin, Phone } from "lucide-react";
 import { gym, MAPS_URL, services } from "@/lib/data";
 import { PillButton } from "./ui";
@@ -11,12 +12,12 @@ import { scrollToId } from "./SmoothScroll";
 function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs text-white/70">{label}</span>
+      <span className="mb-1.5 block text-xs text-white/70 md:mb-2">{label}</span>
       <input
         required
         name={name}
         type={type}
-        className="w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 text-white outline-none transition-all placeholder:text-white/40 focus:border-white focus:bg-white/15"
+        className="w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-white md:py-3.5 outline-none transition-all placeholder:text-white/40 focus:border-white focus:bg-white/15"
       />
     </label>
   );
@@ -33,13 +34,14 @@ export default function Trial() {
   return (
     <footer ref={ref} id="trial" className="px-4 pb-4 md:px-3 md:pb-3">
       <motion.div style={{ scale, borderRadius: radius }} className="overflow-hidden bg-red text-white">
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 py-16 md:gap-14 md:px-10 md:py-28 lg:grid-cols-2">
-          <div>
+        <div className="mx-auto grid max-w-[1440px] gap-6 px-5 py-9 md:gap-14 md:px-10 md:py-28 lg:grid-cols-2 lg:items-center lg:py-[clamp(2.5rem,7svh,5rem)]">
+          {/* min-w-0 on both columns: the one-line chip row must scroll, not widen the grid. */}
+          <div className="min-w-0">
             <p className="text-sm text-white/70">Free trial · No commitment</p>
-            <h2 className="mt-6 font-display text-[clamp(2.4rem,6vw,5.8rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em]">
+            <h2 className="mt-3 font-display text-[clamp(2.1rem,6vw,5.8rem)] md:mt-6 font-semibold uppercase leading-[0.95] tracking-[-0.04em] lg:mt-4 lg:text-[min(4.6vw,9svh)]">
               Your first session is <span className="serif-i text-[1.1em] text-ink">on us.</span>
             </h2>
-            <ul className="mt-10 space-y-3 text-white/85">
+            <ul className="mt-5 space-y-2 text-[14px] text-white/85 md:mt-10 md:space-y-3 md:text-base lg:mt-6">
               {["Movement screen & body-composition scan", "A full workout with the head coach", "A program recommendation"].map((t) => (
                 <li key={t} className="flex items-center gap-3">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-red">
@@ -51,7 +53,7 @@ export default function Trial() {
             </ul>
           </div>
 
-          <div className="rounded-[28px] bg-red-2/60 p-6 ring-1 ring-white/15 md:p-9">
+          <div className="min-w-0 rounded-[24px] bg-red-2/60 p-4 ring-1 ring-white/15 md:rounded-[28px] md:p-9 lg:p-7">
             <AnimatePresence mode="wait">
               {sent ? (
                 <motion.div
@@ -79,22 +81,22 @@ export default function Trial() {
                     e.preventDefault();
                     setSent(true);
                   }}
-                  className="space-y-5"
+                  className="space-y-3 md:space-y-5 lg:space-y-4"
                 >
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-3 md:gap-5">
                     <Field label="Full name" name="name" />
                     <Field label="Phone" name="phone" type="tel" />
                   </div>
                   <Field label="Email" name="email" type="email" />
                   <div>
                     <span className="mb-2 block text-xs text-white/70">I&apos;m interested in</span>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
                       {services.map((s) => (
                         <button
                           type="button"
                           key={s.id}
                           onClick={() => setGoal(s.id)}
-                          className="relative rounded-full px-3.5 py-2 text-[13px] ring-1 ring-white/25"
+                          className="relative shrink-0 rounded-full px-3.5 py-2 text-[13px] ring-1 ring-white/25"
                         >
                           {goal === s.id && (
                             <motion.span layoutId="goal" className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
@@ -115,14 +117,9 @@ export default function Trial() {
 
         <div className="mx-auto max-w-[1440px] px-6 md:px-10">
           <div className="grid gap-8 border-t border-white/20 py-12 md:grid-cols-2 lg:grid-cols-[1fr_1.5fr_1fr_1.4fr]">
-            <div className="flex items-center gap-3">
-              <span className="relative h-14 w-14 overflow-hidden rounded-full bg-ink">
-                <Image src="/images/logo.webp" alt="Iron Addicts logo" fill sizes="56px" className="scale-110 object-cover" />
-              </span>
-              <span className="font-display text-sm font-semibold uppercase leading-tight">
-                Iron Addicts
-                <span className="block text-xs font-normal normal-case text-white/70">Unisex Gym</span>
-              </span>
+            <div>
+              <Image src="/brand/iron-addicts-logo-white.svg" alt="Iron Addicts" width={633} height={290} className="h-16 w-auto" />
+              <span className="mt-2 block text-xs text-white/70">Unisex Gym</span>
             </div>
             <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex gap-3 text-sm leading-relaxed text-white/85 hover:text-white">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {gym.address}
@@ -161,6 +158,7 @@ export default function Trial() {
             <a href={gym.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
             <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">Google reviews</a>
             <button onClick={() => scrollToId("top")} className="hover:text-white">Back to top ↑</button>
+            <Link href="/admin/login" className="text-white/40 hover:text-white">Admin login</Link>
           </div>
         </div>
       </motion.div>

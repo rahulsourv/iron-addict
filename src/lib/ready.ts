@@ -15,6 +15,11 @@ export function markReady() {
   listeners.forEach((l) => l());
 }
 
+/** True once any page has started its intro, i.e. this is an in-site navigation, not a fresh load. */
+export function isReady() {
+  return ready;
+}
+
 function subscribe(cb: () => void) {
   listeners.add(cb);
   return () => listeners.delete(cb);

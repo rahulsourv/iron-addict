@@ -1,4 +1,3 @@
-import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -10,17 +9,21 @@ import Health from "@/components/Health";
 import Calculator from "@/components/Calculator";
 import Pricing from "@/components/Pricing";
 import Reviews from "@/components/Reviews";
+import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import Trial from "@/components/Trial";
+import Ticker from "@/components/Ticker";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
   return (
     <>
-      <SmoothScroll />
       <Preloader />
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />
+        <Ticker />
         <About />
         <Coach />
         <Programs />
@@ -29,6 +32,7 @@ export default function Home() {
         <Calculator />
         <Pricing />
         <Reviews />
+        <Gallery />
         <Faq />
       </main>
       <Trial />

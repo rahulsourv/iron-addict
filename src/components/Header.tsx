@@ -2,18 +2,20 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { MapPin, Menu, X } from "lucide-react";
 import { HV_PROTEIN_URL, MAPS_URL } from "@/lib/data";
 import { scrollToId } from "./SmoothScroll";
 import { useReady } from "@/lib/ready";
 
-const links = [
+// `href` links go to their own page; the rest scroll to a section of the home page.
+const links: { id: string; label: string; href?: string }[] = [
   { id: "programs", label: "Programs" },
   { id: "coach", label: "Coach" },
   { id: "calculator", label: "Calculator" },
   { id: "pricing", label: "Pricing" },
+  { id: "gallery", label: "Gallery", href: "/gallery" },
   { id: "faq", label: "FAQ" },
 ];
 
@@ -38,11 +40,13 @@ export default function Header() {
   useMotionValueEvent(scrollY, "change", (y) => setCompact(y > 80));
 
   const router = useRouter();
+  const pathname = usePathname();
 
   // Scroll if the section is on this page; otherwise jump to it on the home page.
-  const go = (id: string) => {
+  const go = (id: string, href?: string) => {
     setOpen(false);
-    if (document.getElementById(id)) scrollToId(id);
+    if (href) router.push(href);
+    else if (document.getElementById(id)) scrollToId(id);
     else router.push(id === "top" ? "/" : `/#${id}`);
   };
 
@@ -52,7 +56,7 @@ export default function Header() {
         initial={{ y: -80, opacity: 0 }}
         animate={ready ? { y: 0, opacity: 1 } : undefined}
         transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-3 md:px-3"
+        className={`fixed inset-x-0 top-0 z-50 flex justify-center pt-3 ${compact ? "px-2 md:px-3" : ""}`}
       >
         <motion.div
           layout
@@ -60,16 +64,11 @@ export default function Header() {
           className={`flex w-full items-center justify-between rounded-full transition-colors duration-500 ${
             compact
               ? "max-w-[1120px] bg-white/75 py-1.5 pl-1.5 pr-1.5 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl"
-              : "max-w-[1440px] bg-transparent px-2 py-2"
+              : "max-w-[1440px] bg-transparent py-2 px-[8.5vw] md:px-8"
           }`}
         >
-          <button onClick={() => go("top")} className="flex items-center gap-2.5">
-            <span className="relative h-10 w-10 overflow-hidden rounded-full bg-ink">
-              <Image src="/images/logo.webp" alt="Iron Addicts" fill sizes="40px" className="scale-110 object-cover" />
-            </span>
-            <span className="font-display text-[13px] font-semibold uppercase tracking-tight">
-              Iron&nbsp;Addicts
-            </span>
+          <button onClick={() => go("top")} className={`flex items-center ${compact ? "pl-2" : ""}`} aria-label="Iron Addicts, back to top">
+            <Image src="/brand/iron-addicts-logo-on-light.svg" alt="Iron Addicts" width={633} height={290} priority className="h-12 w-auto md:h-14" />
           </button>
 
           <nav className="hidden items-center md:flex" onMouseLeave={() => setHover(null)}>
@@ -77,10 +76,11 @@ export default function Header() {
               <button
                 key={l.id}
                 onMouseEnter={() => setHover(l.id)}
-                onClick={() => go(l.id)}
+                onClick={() => go(l.id, l.href)}
+                aria-current={l.href === pathname ? "page" : undefined}
                 className="relative px-4 py-2 text-[14px]"
               >
-                {hover === l.id && (
+                {(hover ?? (l.href === pathname ? l.id : null)) === l.id && (
                   <motion.span
                     layoutId="nav-hover"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
@@ -159,7 +159,7 @@ export default function Header() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 + i * 0.05 }}
-                  onClick={() => go(l.id)}
+                  onClick={() => go(l.id, l.href)}
                   className="flex w-full items-center justify-between border-b border-line py-4 font-display text-2xl font-medium"
                 >
                   {l.label}

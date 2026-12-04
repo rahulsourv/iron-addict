@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { animate, AnimatePresence, motion, useMotionValue } from "framer-motion";
-import { markReady } from "@/lib/ready";
+import { animate, AnimatePresence, motion, useMotionValue } from "motion/react";
+import { isReady, markReady } from "@/lib/ready";
 
 const WORDS = [
   { t: "Lift", serif: false },
@@ -33,7 +33,9 @@ export default function Preloader() {
     } catch {}
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (seen || reduce) {
+    // Arriving from another page of the site (e.g. a navbar tab on /gallery) is not a first visit:
+    // the visitor has already seen the site, so go straight to the page.
+    if (seen || reduce || isReady()) {
       markReady();
       const id = requestAnimationFrame(() => setPhase("done"));
       return () => cancelAnimationFrame(id);
@@ -108,10 +110,7 @@ export default function Preloader() {
               transition={{ duration: 0.6 }}
               className="flex items-center gap-2.5"
             >
-              <span className="relative h-10 w-10 overflow-hidden rounded-full bg-ink">
-                <Image src="/images/logo.webp" alt="" fill sizes="40px" priority className="scale-110 object-cover" />
-              </span>
-              <span className="whitespace-nowrap font-display text-[13px] font-semibold uppercase tracking-tight">Iron Addicts</span>
+              <Image src="/brand/iron-addicts-logo-on-light.svg" alt="Iron Addicts" width={633} height={290} priority className="h-12 w-auto" />
             </motion.div>
             <motion.span
               initial={{ opacity: 0 }}
@@ -119,7 +118,7 @@ export default function Preloader() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="hidden whitespace-nowrap font-display text-[10px] uppercase tracking-[0.25em] text-muted sm:inline"
             >
-              Kotrung, Uttarpara
+              Unisex Gym
             </motion.span>
           </div>
 
@@ -140,14 +139,7 @@ export default function Preloader() {
                   <circle cx="50" cy="50" r="48" fill="none" stroke="#d9261c" strokeWidth="1" strokeDasharray="2 6" />
                 </svg>
               </motion.div>
-              <Image
-                src="/images/logo.webp"
-                alt=""
-                fill
-                sizes="128px"
-                priority
-                className="object-contain p-2 [clip-path:circle(42%_at_50%_50%)]"
-              />
+              <Image src="/brand/iron-addicts-icon-tile.svg" alt="" fill sizes="128px" priority className="object-contain p-[18%]" />
             </motion.div>
 
             <div className="relative h-[1.05em] overflow-hidden font-display text-[clamp(3.6rem,13vw,12rem)] font-bold uppercase leading-none tracking-[-0.05em]">

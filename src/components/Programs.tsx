@@ -54,17 +54,17 @@ export default function Programs() {
   );
 
   return (
-    <section id="programs" ref={root} className="relative mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:pb-32">
-      <div className="mb-12 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
+    <section id="programs" ref={root} className="relative mx-auto max-w-[1440px] px-[8.5vw] md:px-8 pb-12 md:pb-32 lg:pt-[clamp(2.5rem,7svh,4.5rem)]">
+      <div className="mb-6 flex flex-col justify-between gap-3 md:mb-20 md:gap-6 md:flex-row md:items-end lg:mb-10">
         <div className="max-w-3xl">
           <Eyebrow n="03">Programs</Eyebrow>
           <SplitHeading
-            text="Six ways to get addicted."
-            italic={["addicted."]}
-            className="mt-6 font-display text-[clamp(2.2rem,5.6vw,5.4rem)] font-semibold uppercase leading-[1] tracking-[-0.04em]"
+            text="Six ways to get stronger."
+            italic={["stronger."]}
+            className="mt-4 font-display text-[clamp(2.2rem,5.6vw,5.4rem)] md:mt-6 font-semibold uppercase leading-[1] tracking-[-0.04em] lg:text-[min(4.4vw,8svh)]"
           />
         </div>
-        <p className="max-w-sm text-muted">Every program is coached, measured and built around one person — you.</p>
+        <p className="max-w-sm text-sm text-muted md:text-base">Every program is coached, measured and built around one person — you.</p>
       </div>
 
       <div className="relative">
@@ -85,12 +85,12 @@ export default function Programs() {
                 data-inner
                 className={`relative flex h-[calc(100svh-7.5rem)] origin-top flex-col overflow-hidden rounded-[32px] will-change-transform md:grid md:h-[76vh] md:grid-cols-2 ${t.card}`}
               >
-                <div className="flex shrink-0 flex-col p-6 md:p-12">
+                <div className="flex shrink-0 flex-col p-6 md:p-12 lg:p-10">
                   <div className="flex items-center justify-between">
                     <span className={`rounded-full border px-3 py-1 text-xs ${t.chip}`}>Program {s.no}</span>
                     <span className={`text-sm ${t.muted}`}>{s.no} / 06</span>
                   </div>
-                  <h3 className="mt-6 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto">
+                  <h3 className="mt-6 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto lg:text-[min(3.6vw,7svh)]">
                     {s.title}
                   </h3>
                   <p className="serif-i mt-2 text-2xl md:mt-3 md:text-3xl">{s.tagline}</p>

@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { gym, img, MAPS_URL, photos } from "@/lib/data";
+import { img, photos } from "@/lib/data";
+import Plate from "./Plate";
 import { PillButton } from "./ui";
 import { scrollToId } from "./SmoothScroll";
 import { useReady } from "@/lib/ready";
@@ -31,19 +32,52 @@ function Word({ children, d, className = "" }: { children: React.ReactNode; d: n
   );
 }
 
-function Pill({ id, d }: { id: string; d: number }) {
+/** A photo pill inside the headline. `lead` drops its left gap so a line that starts with one stays flush. */
+function Pill({ id, d, lead = false }: { id: string; d: number; lead?: boolean }) {
   const ready = useReady();
   return (
     <motion.span
-      className="relative mx-[0.12em] inline-block h-[0.78em] overflow-hidden rounded-full align-[-0.02em]"
+      className={`relative ${lead ? "mr-[0.12em]" : "mx-[0.12em]"} hidden h-[0.78em] overflow-hidden rounded-full align-[-0.02em] md:inline-block`}
       initial={{ width: 0 }}
       animate={ready ? { width: "1.9em" } : undefined}
       transition={{ duration: 1.1, delay: d, ease: [0.76, 0, 0.24, 1] }}
     >
-      <Image src={img(id, 400)} alt="" fill sizes="200px" className="object-cover" priority />
+      <Image src={img(id, 400)} alt="" fill sizes="200px" className="object-cover [filter:url(#ia-tritone)]" priority />
     </motion.span>
   );
 }
+
+/**
+ * One floating plate at the side of the hero. Position and size come from `className`;
+ * `dir` says which edge it belongs to (it rolls in from and out toward that edge), and
+ * `small` makes it a blurred background plate that moves further, for depth.
+ */
+function SidePlate({ dir, tone, small = false, className }: { dir: -1 | 1; tone: "black" | "red"; small?: boolean; className: string }) {
+  return (
+    <div
+      aria-hidden
+      data-side-plate
+      data-dir={dir}
+      data-depth={small ? 1.6 : 1}
+      className={`pointer-events-none absolute aspect-square will-change-transform ${small ? "z-0 blur-[3px]" : "z-[1]"} ${className}`}
+    >
+      <div data-plate-in className="absolute inset-0 will-change-transform">
+        <div data-plate-float className="absolute inset-0 will-change-transform">
+          {/* Soft floor shadow: a plain gradient, so it costs nothing to move (a CSS drop-shadow
+              filter would be recomputed on every frame of the spin). */}
+          <div className="absolute inset-[4%] translate-y-[9%] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.32),rgba(0,0,0,0.12)_60%,transparent)]" />
+          <div data-plate-tilt className="absolute inset-0 will-change-transform [transform:perspective(1100px)]">
+            <Plate tone={tone} className="h-full w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Phones: small uppercase pills side by side, as in the Figma mobile design.
+const phoneBtn =
+  "max-md:shrink-0 max-md:gap-1 max-md:whitespace-nowrap max-md:py-1 max-md:pl-[2.6vw] max-md:pr-1 max-md:text-[min(2.85vw,12px)] max-md:font-semibold max-md:uppercase max-md:[&>span:last-child]:h-6 max-md:[&>span:last-child]:w-6";
 
 const chips = [
   {
@@ -68,7 +102,113 @@ const chips = [
 
 export default function Hero() {
   const frame = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const ready = useReady();
+
+  // The side plates: each rolls in from its own edge, floats, tilts toward the pointer,
+  // and as you scroll rolls back out toward its edge. Small blurred plates move further
+  // (data-depth), which reads as being closer to the camera.
+  useGSAP(
+    () => {
+      if (!ready) return;
+      const plates = gsap.utils.toArray<HTMLElement>("[data-side-plate]");
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const loops: gsap.core.Tween[] = [];
+        let onScreen = true;
+        plates.forEach((el, i) => {
+          const dir = Number(el.dataset.dir); // -1 = left side, 1 = right side
+          const depth = Number(el.dataset.depth ?? 1);
+          const inner = el.querySelector<HTMLElement>("[data-plate-in]");
+          const roll = el.querySelector("[data-plate-roll]");
+          const spin = el.querySelector("[data-plate-spin]");
+          const float = el.querySelector("[data-plate-float]");
+
+          // The blurred background plates only float; a spin under a blur is invisible but not free.
+          const idle = depth > 1 ? null : gsap.to(spin, { rotation: 360 * -dir, duration: 70, ease: "none", repeat: -1, paused: true });
+          gsap
+            .timeline({
+              delay: 0.3 + i * 0.08,
+              onComplete: () => {
+                // The spin joins the paused-offscreen loops only once the roll-in has finished.
+                if (!idle) return;
+                loops.push(idle);
+                if (onScreen) idle.play();
+              },
+            })
+            .from(inner, { xPercent: 110 * dir, duration: 1.9, ease: "expo.out", force3D: true })
+            .from(roll, { rotation: 420 * dir, duration: 1.9, ease: "expo.out", force3D: true }, 0)
+            .from(inner, { autoAlpha: 0, duration: 0.6 }, 0);
+
+          const bob = gsap.to(float, {
+            y: -16 * depth,
+            duration: 3.2 + i * 0.4,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+            force3D: true,
+          });
+          loops.push(bob);
+
+          // Scroll: roll outward and drift down as the hero leaves.
+          const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 };
+          gsap.to(el, {
+            xPercent: 45 * dir * depth,
+            yPercent: 30 * depth,
+            rotate: 18 * dir,
+            ease: "none",
+            force3D: true,
+            scrollTrigger: scrub,
+          });
+          gsap.to(roll, { rotation: 260 * dir, ease: "none", force3D: true, scrollTrigger: scrub });
+        });
+
+        // Once the first screen has scrolled away, stop the endless loops so they cost nothing.
+        const sync = (active: boolean) => {
+          onScreen = active;
+          loops.forEach((t) => (active ? t.resume() : t.pause()));
+        };
+        const watch = ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: ({ isActive }) => sync(isActive),
+        });
+        sync(watch.isActive);
+      });
+
+      // Pointer depth, fine pointers only: plates tilt toward the cursor, near ones more.
+      mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+        const movers = plates.map((el) => {
+          const tilt = el.querySelector("[data-plate-tilt]");
+          const depth = Number(el.dataset.depth ?? 1);
+          return {
+            depth,
+            rx: gsap.quickTo(tilt, "rotationX", { duration: 1, ease: "power3.out" }),
+            ry: gsap.quickTo(tilt, "rotationY", { duration: 1, ease: "power3.out" }),
+            px: gsap.quickTo(tilt, "x", { duration: 1.2, ease: "power3.out" }),
+            py: gsap.quickTo(tilt, "y", { duration: 1.2, ease: "power3.out" }),
+          };
+        });
+        const move = (e: PointerEvent) => {
+          if (window.scrollY > window.innerHeight * 1.2) return;
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          movers.forEach((m) => {
+            m.ry(nx * 22);
+            m.rx(-ny * 18);
+            m.px(nx * 26 * m.depth);
+            m.py(ny * 20 * m.depth);
+          });
+        };
+        window.addEventListener("pointermove", move);
+        return () => window.removeEventListener("pointermove", move);
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [ready] },
+  );
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -80,8 +220,16 @@ export default function Hero() {
           clipPath: "inset(0% 0% 0% 0% round 0px)",
           ease: "none",
           scrollTrigger: { trigger: frame.current, start: "top 85%", end: "top 10%", scrub: true },
-        }
+        },
       );
+      // As you scroll away, the three headline lines slide apart in opposite directions.
+      gsap.utils.toArray<HTMLElement>("[data-hline]").forEach((line) => {
+        gsap.to(line, {
+          xPercent: Number(line.dataset.hline),
+          ease: "none",
+          scrollTrigger: { trigger: "#top", start: "top top", end: "+=700", scrub: 0.5 },
+        });
+      });
     });
     gsap.to("[data-hero-img]", {
       yPercent: 18,
@@ -92,78 +240,98 @@ export default function Hero() {
   });
 
   return (
-    <section id="top" className="relative pt-32 md:pt-40">
-      <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <h1 className="font-display text-[clamp(2.3rem,7.6vw,7.8rem)] font-semibold uppercase leading-[0.98] tracking-[-0.04em]">
-          <span className="sr-only">Lift heavy. Live longer. Stay addicted.</span>
-          <span aria-hidden className="block">
-            <Word d={0.25}>Lift</Word>
-            <Pill id={photos.pillA} d={0.7} />
-            <Word d={0.33}>heavy.</Word>
-          </span>
-          <span aria-hidden className="block">
-            <Pill id={photos.pillB} d={0.8} />
-            <Word d={0.4}>Live&nbsp;</Word>
-            <Word d={0.48} className="serif-i text-[1.12em] leading-[0.8] text-red">
-              longer.
-            </Word>
-          </span>
-          <span aria-hidden className="block">
-            <Word d={0.55}>Stay</Word>
-            <Pill id={photos.pillC} d={0.9} />
-            <Word d={0.62}>addicted.</Word>
-          </span>
-        </h1>
+    <section id="top" ref={root} className="relative overflow-x-clip">
+      {/* Hero photos use a red / black / white gradient map: shadows go black, midtones the brand
+          red, highlights white. Applied with [filter:url(#ia-tritone)]. */}
+      <svg aria-hidden width="0" height="0" className="absolute">
+        <filter id="ia-tritone" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.04 0.85 1" />
+            <feFuncG type="table" tableValues="0.04 0.15 0.97" />
+            <feFuncB type="table" tableValues="0.04 0.11 0.95" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
+      {/* Phones (Figma): headline and buttons left-aligned mid-screen, the red plate top-right and
+          the black one bottom-left, each with a small blurred plate tucked behind it.
+          From md up: everything centred, black plate left, red plate right. */}
+      <div className="relative flex min-h-[100svh] flex-col items-start justify-start px-[8.5vw] md:px-8 pt-[21svh] pb-24 md:items-center md:justify-center md:pt-32 md:pb-16">
+        <SidePlate dir={-1} tone="red" small className="top-[56%] left-[30vw] w-[26vw] md:top-[12%] md:left-[9vw] md:w-[min(11vw,20svh)]" />
+        <SidePlate
+          dir={-1}
+          tone="black"
+          className="top-[58%] -left-[25vw] w-[85vw] md:top-1/2 md:-left-[15vw] md:w-[min(36vw,72svh)] md:-translate-y-1/2"
+        />
+        <SidePlate
+          dir={1}
+          tone="black"
+          small
+          className="top-[29%] left-[58vw] w-[23vw] md:top-auto md:right-[9vw] md:bottom-[14%] md:left-auto md:w-[min(11vw,20svh)]"
+        />
+        <SidePlate
+          dir={1}
+          tone="red"
+          className="top-[3%] -right-[33vw] w-[76vw] md:top-1/2 md:-right-[15vw] md:w-[min(36vw,72svh)] md:-translate-y-1/2"
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={ready ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 1, delay: 1, ease }}
-          className="mt-10 flex flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-end md:justify-between"
-        >
-          <div>
-            <p className="max-w-md text-[17px] leading-relaxed text-muted">
-              Powerlifting, bodybuilding, fat loss and programs for diabetes, cholesterol, PCOD &amp; PCOS — coached personally by
-              the owner, a lifter who lives under the bar.
-            </p>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm shadow-sm transition-shadow hover:shadow-md"
-            >
-              <span className="text-red">★★★★★</span>
-              <span className="font-semibold">{gym.rating}</span>
-              <span className="text-muted">· {gym.reviews} Google reviews</span>
-            </a>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <PillButton variant="red" onClick={() => scrollToId("trial")} className="max-sm:w-full max-sm:justify-between">
+        <div className="relative z-10 flex w-full max-w-[1000px] flex-col items-start text-left md:mx-auto md:items-center md:text-center">
+          <h1 className="font-display text-[min(9.6vw,4.6svh)] font-semibold uppercase leading-[1.04] tracking-[-0.04em] md:text-[min(5.2vw,5.6rem)] md:leading-[0.98]">
+            <span className="sr-only">Lift heavy. Live longer. Stay strong.</span>
+            <span aria-hidden data-hline="-6" className="block will-change-transform">
+              <Word d={0.25}>Lift</Word>
+              <Pill id={photos.pillA} d={0.7} />
+              {/* Phones have no photo pill, so the words need a real space. */}
+              <span className="md:hidden"> </span>
+              <Word d={0.33}>heavy.</Word>
+            </span>
+            <span aria-hidden data-hline="5" className="block will-change-transform">
+              <Pill id={photos.pillB} d={0.8} />
+              <Word d={0.4}>Live&nbsp;</Word>
+              <Word d={0.48} className="serif-i text-[1.12em] leading-[0.8] text-red">
+                longer.
+              </Word>
+            </span>
+            <span aria-hidden data-hline="-3" className="block will-change-transform">
+              <Word d={0.55}>Stay</Word>
+              <Pill id={photos.pillC} d={0.9} />
+              <span className="md:hidden"> </span>
+              <Word d={0.62}>strong.</Word>
+            </span>
+          </h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 1, delay: 1, ease }}
+            className="mt-[7svh] flex flex-row flex-nowrap items-center gap-[3vw] md:mt-12 md:justify-center md:gap-3"
+          >
+            <PillButton variant="red" onClick={() => scrollToId("trial")} className={phoneBtn}>
               Book a free trial
             </PillButton>
-            <PillButton variant="light" onClick={() => scrollToId("finder")} className="max-sm:w-full max-sm:justify-between">
+            <PillButton variant="light" onClick={() => scrollToId("finder")} className={`${phoneBtn} max-md:shadow-[0_4px_14px_-6px_rgba(0,0,0,0.25)]`}>
               Find your program
             </PillButton>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
       <div className="mt-12 md:mt-16">
         <div ref={frame} className="relative h-[70svh] overflow-hidden max-md:mx-4 max-md:rounded-[28px] md:h-[92svh]">
           <motion.div
-            className="absolute inset-0"
+            className="absolute inset-0 will-change-transform"
             initial={{ scale: 1.25, opacity: 0 }}
             animate={ready ? { scale: 1, opacity: 1 } : undefined}
             transition={{ duration: 1.8, delay: 0.6, ease }}
           >
-            <div data-hero-img className="absolute -top-[12%] h-[124%] w-full">
+            <div data-hero-img className="absolute -top-[12%] h-[124%] w-full will-change-transform">
               <Image
                 src={img(photos.heroMain, 2000)}
                 alt="Athlete training at Iron Addicts"
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover"
+                className="object-cover [filter:url(#ia-tritone)]"
               />
             </div>
           </motion.div>
@@ -182,7 +350,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
-                className={`max-w-[26rem] text-flame [text-shadow:0_2px_18px_rgba(0,0,0,0.55)] ${
+                className={`max-w-[26rem] text-flame will-change-transform [text-shadow:0_2px_18px_rgba(0,0,0,0.55)] ${
                   c.align === "right" ? "text-right" : ""
                 }`}
               >
@@ -207,10 +375,8 @@ export default function Hero() {
           ))}
 
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white md:p-10">
-            <p className="font-display text-[11px] uppercase tracking-[0.2em] opacity-80">{gym.shortAddress}</p>
-            <p className="serif-i max-w-xs text-right text-2xl leading-tight md:text-4xl">
-              Discipline over motivation.
-            </p>
+            <p className="font-display text-[11px] uppercase tracking-[0.2em] opacity-80">Iron Addicts · Unisex Gym</p>
+            <p className="serif-i max-w-xs text-right text-2xl leading-tight md:text-4xl">Discipline over motivation.</p>
           </div>
         </div>
       </div>

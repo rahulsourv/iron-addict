@@ -24,25 +24,25 @@ function Card({ r }: { r: (typeof reviews)[number] }) {
 /** Three columns drifting in opposite directions; pauses on hover. */
 export default function Reviews() {
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-36">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-        <div className="lg:pt-10">
+    <section className="mx-auto max-w-[1440px] px-[8.5vw] md:px-8 py-12 md:py-28 lg:py-[clamp(2.5rem,7svh,4.5rem)]">
+      <div className="grid gap-6 md:gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <div className="lg:pt-4">
           <Eyebrow n="08">Member stories</Eyebrow>
           <SplitHeading
             text="Results you can measure."
             italic={["measure."]}
-            className="mt-6 font-display text-[clamp(2rem,4.6vw,4.2rem)] font-semibold uppercase leading-[1] tracking-[-0.04em]"
+            className="mt-4 font-display text-[clamp(2rem,4.6vw,4.2rem)] font-semibold uppercase leading-[1] tracking-[-0.04em] md:mt-6 lg:text-[min(3.6vw,7svh)]"
           />
-          <p className="mt-6 max-w-sm text-muted">
+          <p className="mt-3 max-w-sm text-sm text-muted md:mt-6 md:text-base">
             Totals, stage placings, HbA1c and lipid reports — our members bring receipts.
           </p>
           <a
             href={MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 flex max-w-sm items-center gap-4 rounded-[24px] bg-ink p-5 text-white transition-transform hover:-translate-y-1"
+            className="mt-5 flex max-w-sm items-center gap-4 rounded-[24px] bg-ink p-4 text-white md:mt-8 md:p-5 transition-transform hover:-translate-y-1"
           >
-            <span className="font-display text-5xl font-semibold">{gym.rating}</span>
+            <span className="font-display text-4xl font-semibold md:text-5xl">{gym.rating}</span>
             <span>
               <span className="block text-red">★★★★★</span>
               <span className="block text-sm text-white/70">{gym.reviews} reviews on Google →</span>
@@ -50,7 +50,7 @@ export default function Reviews() {
           </a>
           <p className="mt-3 text-xs text-muted">Sample testimonials — replace with real member reviews.</p>
         </div>
-        <div className="fade-y grid h-[640px] grid-cols-1 gap-4 overflow-hidden sm:grid-cols-2 xl:grid-cols-3">
+        <div className="fade-y grid h-[40svh] md:h-[640px] lg:h-[min(640px,calc(100svh-9rem))] grid-cols-1 gap-4 overflow-hidden sm:grid-cols-2 xl:grid-cols-3">
           {cols.map((c, i) => (
             <div key={i} className={`group ${i === 1 ? "hidden sm:block" : ""} ${i === 2 ? "hidden xl:block" : ""}`}>
               <div

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { img } from "@/lib/data";
 
@@ -125,7 +126,7 @@ export function Eyebrow({ n, children, light = false }: { n: string; children: R
   );
 }
 
-/** Pill button whose arrow-disc slides across on hover. */
+/** Pill button that leans toward the cursor (magnetic) while its arrow-disc turns. */
 export function PillButton({
   children,
   onClick,
@@ -139,6 +140,24 @@ export function PillButton({
   type?: "button" | "submit";
   className?: string;
 }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const x = useSpring(useMotionValue(0), { stiffness: 260, damping: 18, mass: 0.4 });
+  const y = useSpring(useMotionValue(0), { stiffness: 260, damping: 18, mass: 0.4 });
+  // The disc travels a little further than the button, so it reads as a handle being pulled.
+  const discX = useTransform(x, (v) => v * 0.6);
+  const discY = useTransform(y, (v) => v * 0.6);
+
+  const pull = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== "mouse" || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - (r.left + r.width / 2)) * 0.18);
+    y.set((e.clientY - (r.top + r.height / 2)) * 0.3);
+  };
+  const release = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   const v = {
     dark: "bg-ink text-white",
     red: "bg-red text-white",
@@ -146,17 +165,64 @@ export function PillButton({
   }[variant];
   const disc = variant === "light" ? "bg-ink text-white" : "bg-white text-ink";
   return (
-    <button
+    <motion.button
+      ref={ref}
       type={type}
       onClick={onClick}
-      className={`group relative inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[15px] font-medium transition-transform duration-300 active:scale-95 ${v} ${className}`}
+      onPointerMove={pull}
+      onPointerLeave={release}
+      style={{ x, y }}
+      whileTap={{ scale: 0.95 }}
+      className={`group relative inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[15px] font-medium ${v} ${className}`}
     >
       <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1">{children}</span>
-      <span
+      <motion.span
+        style={{ x: discX, y: discY }}
         className={`flex h-9 w-9 items-center justify-center overflow-hidden rounded-full transition-transform duration-500 ease-out-expo group-hover:rotate-45 ${disc}`}
       >
         <ArrowUpRight className="h-4 w-4" />
-      </span>
-    </button>
+      </motion.span>
+    </motion.button>
   );
 }
+
+/** Card that tilts toward the cursor in 3D, with a soft light following the pointer. */
+export function TiltCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(px, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
+  const glow = useTransform(
+    [px, py] as never,
+    ([gx, gy]: number[]) => `radial-gradient(420px circle at ${gx * 100}% ${gy * 100}%, rgba(255,255,255,0.14), transparent 60%)`,
+  );
+
+  return (
+    <motion.div
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        px.set((e.clientX - r.left) / r.width);
+        py.set((e.clientY - r.top) / r.height);
+      }}
+      onPointerLeave={() => {
+        px.set(0.5);
+        py.set(0.5);
+      }}
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      className={`relative h-full ${className}`}
+    >
+      {children}
+      <motion.span aria-hidden style={{ background: glow }} className="pointer-events-none absolute inset-0 rounded-[32px]" />
+    </motion.div>
+  );
+}
+
+/**
+ * Phones only: turn a stack of cards into one horizontal swipe row that snaps card by card, so a
+ * section fits a single screen. The row bleeds to the screen edges (cancelling the 8.5vw page gutter)
+ * and the next card peeks in to show there is more. From md up these classes do nothing.
+ */
+export const swipeRow =
+  "max-md:-mx-[8.5vw] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[8.5vw] max-md:scroll-px-[8.5vw] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden";
+export const swipeItem = "max-md:w-[78vw] max-md:shrink-0 max-md:snap-start";

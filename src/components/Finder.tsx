@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { img, quiz, services, type ServiceId } from "@/lib/data";
 import { Eyebrow, PillButton, SplitHeading } from "./ui";
@@ -52,20 +52,20 @@ export default function Finder() {
         : quiz.days.map((d) => ({ label: d, value: d }));
 
   return (
-    <section id="finder" className="mx-auto max-w-[1440px] px-4 pb-24 md:px-8 md:py-32">
-      <div className="dot-bg relative overflow-hidden rounded-[36px] border border-line bg-card p-6 md:p-14">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+    <section id="finder" className="mx-auto max-w-[1440px] px-[8.5vw] md:px-8 pb-12 md:py-24 lg:py-[clamp(2.5rem,7svh,4.5rem)]">
+      <div className="dot-bg relative overflow-hidden rounded-[32px] border border-line bg-card p-5 md:rounded-[36px] md:p-14 lg:p-10">
+        <div className="grid gap-6 md:gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <Eyebrow n="04">Program finder</Eyebrow>
             <SplitHeading
               text="Not sure where to start? Ask the bar."
               italic={["Ask"]}
-              className="mt-6 font-display text-[clamp(2rem,4.4vw,4rem)] font-semibold uppercase leading-[1] tracking-[-0.04em]"
+              className="mt-4 font-display text-[clamp(1.75rem,4.4vw,4rem)] md:mt-6 font-semibold uppercase leading-[1] tracking-[-0.04em] lg:text-[min(3.4vw,7svh)]"
             />
-            <p className="mt-6 max-w-sm text-muted">Three quick questions. We&apos;ll match you to a program and a plan.</p>
+            <p className="mt-3 max-w-sm text-sm text-muted md:mt-6 md:text-base max-md:[@media(max-height:820px)]:hidden">Three quick questions. We&apos;ll match you to a program and a plan.</p>
 
             {/* progress */}
-            <div className="mt-10 flex gap-2">
+            <div className="mt-5 flex gap-2 md:mt-10">
               {steps.map((_, i) => (
                 <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/10">
                   <motion.div
@@ -79,7 +79,7 @@ export default function Finder() {
             </div>
           </div>
 
-          <div className="relative min-h-[440px]">
+          <div className="relative min-h-[300px] md:min-h-[440px] lg:min-h-[min(440px,56svh)]">
             <AnimatePresence mode="wait" custom={dir}>
               {!done ? (
                 <motion.div
@@ -90,7 +90,7 @@ export default function Finder() {
                   exit={{ opacity: 0, x: dir * -60 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <div className="mb-6 flex items-center justify-between">
+                  <div className="mb-3 flex items-center justify-between md:mb-6">
                     <p className="text-sm text-muted">
                       Question {step + 1} of {steps.length}
                     </p>
@@ -100,8 +100,8 @@ export default function Finder() {
                       </button>
                     )}
                   </div>
-                  <h3 className="font-display text-2xl font-medium tracking-tight md:text-3xl">{steps[step].q}</h3>
-                  <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                  <h3 className="font-display text-xl font-medium tracking-tight md:text-3xl">{steps[step].q}</h3>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2 md:mt-8 md:gap-3">
                     {options.map((o, i) => {
                       const selected = a[steps[step].key] === o.value;
                       return (
@@ -113,7 +113,7 @@ export default function Finder() {
                           whileHover={{ y: -3 }}
                           whileTap={{ scale: 0.97 }}
                           onClick={() => pick(steps[step].key, o.value)}
-                          className={`group flex items-center justify-between rounded-2xl border px-5 py-4 text-left text-[15px] font-medium transition-colors ${
+                          className={`group flex items-center justify-between rounded-2xl border px-4 py-3 max-md:[@media(max-height:820px)]:py-2.5 text-left text-[14px] font-medium md:px-5 md:py-4 md:text-[15px] transition-colors ${
                             selected ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"
                           }`}
                         >

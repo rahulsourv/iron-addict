@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useInView } from "framer-motion";
+import { animate, useInView } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { gym, photos } from "@/lib/data";
-import { Eyebrow, MaskImage, Reveal, SplitHeading } from "./ui";
+import { swipeItem, swipeRow, Eyebrow, MaskImage, Reveal, SplitHeading } from "./ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,19 +75,19 @@ export default function About() {
   );
 
   return (
-    <section ref={root} className="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-40">
-      <div className="grid gap-6 md:grid-cols-[220px_1fr] md:gap-10">
+    <section ref={root} className="mx-auto max-w-[1440px] px-[8.5vw] md:px-8 py-12 md:py-28 lg:py-[clamp(2.5rem,7svh,4.5rem)]">
+      <div className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-10">
         <Eyebrow n="01">About the gym</Eyebrow>
         <div>
           <SplitHeading
             text="A gym for people who take training seriously — and their health even more."
             italic={["seriously", "health"]}
-            className="font-display text-[clamp(1.7rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em]"
+            className="font-display text-[clamp(1.7rem,3.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.03em] lg:text-[min(2.8vw,5.6svh)]"
           />
-          <div className="mt-12 grid grid-cols-3 gap-4 border-t border-line pt-8 md:mt-14">
+          <div className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5 md:mt-14 md:pt-8 lg:mt-6 lg:pt-5">
             {stats.map((s, i) => (
               <Reveal key={s.l} delay={i * 0.1}>
-                <p className="font-display text-[clamp(1.8rem,4vw,3.6rem)] font-semibold tracking-tight">
+                <p className="font-display text-[clamp(1.8rem,4vw,3.6rem)] font-semibold tracking-tight lg:text-[min(3vw,6svh)]">
                   <Count v={s.v} s={s.s} d={s.d} />
                 </p>
                 <p className="mt-1 text-sm text-muted">{s.l}</p>
@@ -98,14 +98,14 @@ export default function About() {
       </div>
 
       {/* Why Iron Addicts — each photo backs a concrete reason to join */}
-      <div className="mt-12 grid gap-4 md:mt-28 md:grid-cols-3">
+      <div className={`mt-7 grid gap-3 md:mt-16 md:grid-cols-3 md:gap-4 lg:mt-[clamp(1.5rem,5svh,3rem)] ${swipeRow}`}>
         {features.map((f, i) => (
-          <div key={f.title} data-speed={f.speed} className="group">
+          <div key={f.title} data-speed={f.speed} className={`group ${swipeItem}`}>
             <div className="relative overflow-hidden rounded-[28px]">
               <MaskImage
                 id={f.photo}
                 alt={f.title}
-                className="aspect-[4/5] transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] md:aspect-auto md:h-[min(64vh,560px)]"
+                className="h-[40svh] transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] md:aspect-auto md:h-[min(46svh,520px)]"
                 sizes="(max-width: 768px) 100vw, 33vw"
                 delay={i * 0.12}
               />
