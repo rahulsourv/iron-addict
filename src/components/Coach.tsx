@@ -90,18 +90,18 @@ export default function Coach() {
           {/* Phones: a compact profile row instead of the big portrait card, so the whole photo
               (head included) shows and the section still fits one screen. */}
           <Reveal delay={0.05} className="mt-5 flex items-center gap-4 md:hidden">
-            <div className="relative h-[124px] w-[100px] shrink-0 overflow-hidden rounded-[22px] bg-ink">
+            <div className="relative aspect-[5/6] w-[min(36vw,150px)] shrink-0 [@media(max-height:820px)]:w-[31vw] overflow-hidden rounded-[24px] bg-ink shadow-[0_14px_30px_-16px_rgba(0,0,0,0.55)]">
               <Image
                 src={coach.photo || "/brand/iron-addicts-icon-tile.svg"}
                 alt={coach.name || coach.role}
                 fill
-                sizes="100px"
-                className={coach.photo ? "object-cover object-[55%_top]" : "object-contain p-3"}
+                sizes="150px"
+                className={coach.photo ? "object-cover object-[56%_12%] scale-[1.08]" : "object-contain p-3"}
               />
             </div>
             <div className="min-w-0">
               <span className="inline-block rounded-full bg-red px-2.5 py-1 text-[11px] font-medium text-white">{coach.role}</span>
-              <p className="mt-2 font-display text-[22px] font-semibold uppercase leading-none tracking-tight">{coach.name || "Iron Addicts"}</p>
+              <p className="mt-2.5 font-display text-[clamp(20px,6vw,26px)] font-semibold uppercase leading-[0.95] tracking-tight">{coach.name || "Iron Addicts"}</p>
               <p className="serif-i mt-1 text-[17px] text-muted">Iron Addicts Unisex Gym</p>
             </div>
           </Reveal>

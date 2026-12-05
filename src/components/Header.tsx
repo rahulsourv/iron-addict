@@ -71,14 +71,14 @@ export default function Header() {
             <Image src="/brand/iron-addicts-logo-on-light.svg" alt="Iron Addicts" width={633} height={290} priority className="h-12 w-auto md:h-14" />
           </button>
 
-          <nav className="hidden items-center md:flex" onMouseLeave={() => setHover(null)}>
+          <nav className="hidden items-center lg:flex" onMouseLeave={() => setHover(null)}>
             {links.map((l) => (
               <button
                 key={l.id}
                 onMouseEnter={() => setHover(l.id)}
                 onClick={() => go(l.id, l.href)}
                 aria-current={l.href === pathname ? "page" : undefined}
-                className="relative px-4 py-2 text-[14px]"
+                className="relative whitespace-nowrap px-3 py-2 text-[14px] xl:px-4"
               >
                 {(hover ?? (l.href === pathname ? l.id : null)) === l.id && (
                   <motion.span
@@ -95,34 +95,34 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => setHover(null)}
-              className="group ml-2 flex items-center gap-1.5 rounded-full bg-[#ffb300] py-1.5 pl-2.5 pr-4 text-[14px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(255,179,0,0.9)] transition-transform duration-300 hover:-translate-y-0.5"
+              className="group ml-2 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ffb300] py-1.5 pl-2.5 pr-4 text-[14px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(255,179,0,0.9)] transition-transform duration-300 hover:-translate-y-0.5"
             >
               <ProteinTubIcon className="h-5 w-5 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
               HV Protein
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Get directions to Iron Addicts"
-              className="group flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 text-[14px] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white lg:w-auto lg:px-4"
+              className="group flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 text-[14px] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white xl:w-auto xl:px-4"
             >
               <MapPin className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:scale-110" />
-              <span className="hidden lg:inline">Get directions</span>
+              <span className="hidden whitespace-nowrap xl:inline">Get directions</span>
             </a>
             <button
               onClick={() => go("trial")}
-              className="hidden rounded-full bg-red px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-ink sm:block"
+              className="hidden whitespace-nowrap rounded-full bg-red px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-ink sm:block"
             >
               Free trial
             </button>
             <button
               aria-label="Open menu"
               onClick={() => setOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -133,7 +133,7 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-ink/40 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-[60] bg-ink/40 backdrop-blur-sm lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -145,7 +145,7 @@ export default function Header() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-              className="absolute inset-x-2 bottom-2 rounded-[28px] bg-paper p-6"
+              className="absolute inset-x-2 bottom-2 rounded-[28px] bg-paper p-6 md:inset-x-auto md:right-3 md:w-[420px]"
             >
               <div className="mb-6 flex items-center justify-between">
                 <span className="text-sm text-muted">Menu</span>

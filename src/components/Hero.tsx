@@ -75,27 +75,26 @@ function SidePlate({ dir, tone, small = false, className }: { dir: -1 | 1; tone:
   );
 }
 
-// Phones: small uppercase pills side by side, as in the Figma mobile design.
-const phoneBtn =
-  "max-md:shrink-0 max-md:gap-1 max-md:whitespace-nowrap max-md:py-1 max-md:pl-[2.6vw] max-md:pr-1 max-md:text-[min(2.85vw,12px)] max-md:font-semibold max-md:uppercase max-md:[&>span:last-child]:h-6 max-md:[&>span:last-child]:w-6";
+// Phones: two full-width pills, stacked, big enough to tap comfortably.
+const phoneBtn = "max-md:w-full max-md:justify-between max-md:py-2 max-md:pl-6 max-md:text-[15px] max-md:font-semibold";
 
 const chips = [
   {
     title: "Open 7 days a week",
     sub: "Morning & evening batches",
-    pos: "left-[4%] top-[12%] md:left-[8%]",
+    pos: "left-[6%] top-[6%] md:left-[8%] md:top-[12%]",
     align: "left",
   },
   {
     title: "6 coached programs",
     sub: "From strength to health",
-    pos: "right-[4%] top-[34%] md:right-[8%]",
+    pos: "right-[6%] top-[36%] md:right-[8%] md:top-[34%]",
     align: "right",
   },
   {
     title: "Unisex floor",
     sub: "Everyone welcome",
-    pos: "left-[6%] bottom-[16%] md:left-[14%]",
+    pos: "left-[6%] bottom-[19%] md:left-[14%] md:bottom-[16%]",
     align: "left",
   },
 ];
@@ -252,42 +251,53 @@ export default function Hero() {
             <feFuncB type="table" tableValues="0.04 0.11 0.95" />
           </feComponentTransfer>
         </filter>
+        {/* Red outline, no fill, for the call-out titles. A CSS text-stroke would trace the display
+            font's overlapping contours (lines inside the letters); this grows the solid glyphs and
+            keeps only the ring outside them. */}
+        <filter id="ia-outline" x="-5%" y="-10%" width="110%" height="120%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="grown" />
+          <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring" />
+          <feFlood floodColor="#d9261c" />
+          <feComposite in2="ring" operator="in" />
+        </filter>
       </svg>
-      {/* Phones (Figma): headline and buttons left-aligned mid-screen, the red plate top-right and
-          the black one bottom-left, each with a small blurred plate tucked behind it.
+      {/* Phones: a big six-line headline (one word per line) and the buttons fill the left of the
+          screen; the red plate sits top-right behind the headline and the black one rises from the
+          bottom-left corner, each with a small blurred plate tucked behind it.
           From md up: everything centred, black plate left, red plate right. */}
-      <div className="relative flex min-h-[100svh] flex-col items-start justify-start px-[8.5vw] md:px-8 pt-[21svh] pb-24 md:items-center md:justify-center md:pt-32 md:pb-16">
-        <SidePlate dir={-1} tone="red" small className="top-[56%] left-[30vw] w-[26vw] md:top-[12%] md:left-[9vw] md:w-[min(11vw,20svh)]" />
+      <div className="relative flex min-h-[100svh] flex-col items-start justify-start px-[8.5vw] md:px-8 pt-[max(7rem,15svh)] pb-[34svh] md:items-center md:justify-center md:pt-32 md:pb-16">
+        <SidePlate dir={-1} tone="red" small className="bottom-[12svh] left-[62vw] w-[22vw] md:bottom-auto md:top-[12%] md:left-[9vw] md:w-[min(11vw,20svh)]" />
         <SidePlate
           dir={-1}
           tone="black"
-          className="top-[58%] -left-[25vw] w-[85vw] md:top-1/2 md:-left-[15vw] md:w-[min(36vw,72svh)] md:-translate-y-1/2"
+          className="-bottom-[20vw] -left-[20vw] w-[82vw] md:bottom-auto md:top-1/2 md:-left-[15vw] md:w-[min(36vw,72svh)] md:-translate-y-1/2"
         />
         <SidePlate
           dir={1}
           tone="black"
           small
-          className="top-[29%] left-[58vw] w-[23vw] md:top-auto md:right-[9vw] md:bottom-[14%] md:left-auto md:w-[min(11vw,20svh)]"
+          className="top-[45svh] right-[6vw] w-[18vw] md:top-auto md:right-[9vw] md:bottom-[14%] md:left-auto md:w-[min(11vw,20svh)]"
         />
         <SidePlate
           dir={1}
           tone="red"
-          className="top-[3%] -right-[33vw] w-[76vw] md:top-1/2 md:-right-[15vw] md:w-[min(36vw,72svh)] md:-translate-y-1/2"
+          className="top-[11svh] -right-[36vw] w-[72vw] md:top-1/2 md:-right-[15vw] md:w-[min(36vw,72svh)] md:-translate-y-1/2"
         />
 
         <div className="relative z-10 flex w-full max-w-[1000px] flex-col items-start text-left md:mx-auto md:items-center md:text-center">
-          <h1 className="font-display text-[min(9.6vw,4.6svh)] font-semibold uppercase leading-[1.04] tracking-[-0.04em] md:text-[min(5.2vw,5.6rem)] md:leading-[0.98]">
+          <h1 className="font-display text-[min(15vw,7.4svh)] font-semibold uppercase leading-[0.98] tracking-[-0.045em] md:text-[min(5.2vw,5.6rem)] md:leading-[0.98]">
             <span className="sr-only">Lift heavy. Live longer. Stay strong.</span>
             <span aria-hidden data-hline="-6" className="block will-change-transform">
               <Word d={0.25}>Lift</Word>
               <Pill id={photos.pillA} d={0.7} />
-              {/* Phones have no photo pill, so the words need a real space. */}
-              <span className="md:hidden"> </span>
+              {/* Phones have no photo pill: one word per line instead. */}
+              <br className="md:hidden" />
               <Word d={0.33}>heavy.</Word>
             </span>
             <span aria-hidden data-hline="5" className="block will-change-transform">
               <Pill id={photos.pillB} d={0.8} />
               <Word d={0.4}>Live&nbsp;</Word>
+              <br className="md:hidden" />
               <Word d={0.48} className="serif-i text-[1.12em] leading-[0.8] text-red">
                 longer.
               </Word>
@@ -295,7 +305,7 @@ export default function Hero() {
             <span aria-hidden data-hline="-3" className="block will-change-transform">
               <Word d={0.55}>Stay</Word>
               <Pill id={photos.pillC} d={0.9} />
-              <span className="md:hidden"> </span>
+              <br className="md:hidden" />
               <Word d={0.62}>strong.</Word>
             </span>
           </h1>
@@ -304,7 +314,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1, delay: 1, ease }}
-            className="mt-[7svh] flex flex-row flex-nowrap items-center gap-[3vw] md:mt-12 md:justify-center md:gap-3"
+            className="mt-[4svh] flex w-full max-w-[340px] flex-col gap-2.5 md:mt-12 md:w-auto md:max-w-none md:flex-row md:items-center md:justify-center md:gap-3"
           >
             <PillButton variant="red" onClick={() => scrollToId("trial")} className={phoneBtn}>
               Book a free trial
@@ -331,13 +341,13 @@ export default function Hero() {
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover [filter:url(#ia-tritone)]"
+                className="object-cover grayscale contrast-[1.08]"
               />
             </div>
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/10 to-ink/30" />
 
-          {/* Three editorial call-outs in red */}
+          {/* Three editorial call-outs: red outlined titles over the black-and-white photo */}
           {chips.map((c, i) => (
             <motion.div
               key={c.title}
@@ -345,12 +355,12 @@ export default function Hero() {
               whileInView="show"
               viewport={{ once: true }}
               transition={{ staggerChildren: 0.1, delayChildren: 0.3 + i * 0.2 }}
-              className={`absolute hidden sm:block ${c.pos}`}
+              className={`absolute w-[72%] md:w-auto ${c.pos}`}
             >
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
-                className={`max-w-[26rem] text-flame will-change-transform [text-shadow:0_2px_18px_rgba(0,0,0,0.55)] ${
+                className={`text-red will-change-transform md:max-w-[26rem] ${
                   c.align === "right" ? "text-right" : ""
                 }`}
               >
@@ -358,7 +368,7 @@ export default function Hero() {
                   <motion.span
                     variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
                     transition={{ duration: 0.9, ease }}
-                    className="block font-display text-[clamp(2.1rem,3.4vw,3.6rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]"
+                    className="block font-display text-[clamp(1.4rem,6.6vw,2rem)] md:text-[clamp(2.1rem,3.4vw,3.6rem)] font-black uppercase leading-[0.95] tracking-[0.01em] [word-spacing:0.12em] [filter:url(#ia-outline)]"
                   >
                     {c.title}
                   </motion.span>
@@ -366,7 +376,7 @@ export default function Hero() {
                 <motion.span
                   variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }}
                   transition={{ duration: 0.8 }}
-                  className="serif-i mt-2 block text-2xl font-medium text-flame/90 md:text-3xl"
+                  className="serif-i mt-1.5 block text-lg font-medium text-red md:mt-2 [text-shadow:0_2px_14px_rgba(0,0,0,0.5)] md:text-3xl"
                 >
                   {c.sub}
                 </motion.span>

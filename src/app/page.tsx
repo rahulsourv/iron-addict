@@ -27,8 +27,8 @@ export default function Home() {
         <About />
         <Coach />
         <Programs />
-        <Finder />
         <Health />
+        <Finder />
         <Calculator />
         <Pricing />
         <Reviews />

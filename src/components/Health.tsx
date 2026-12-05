@@ -25,20 +25,38 @@ export default function Health() {
       const mm = gsap.matchMedia();
       mm.add("(max-width: 767px)", () => {
         const distance = () => Math.max(0, track.current!.scrollWidth - viewport.current!.clientWidth);
-        gsap.to(track.current, {
-          x: () => -distance(),
-          ease: "none",
+        // The row finishes sliding at SLIDE of the pinned stretch; the rest is a short hold, so a fast
+        // flick can't release the section while the last card is still on its way in.
+        const SLIDE = 0.8;
+        // Rest points where a card's left edge lines up with the page gutter, plus the end of the hold.
+        const stops = () => {
+          const cards = [...track.current!.children] as HTMLElement[];
+          const d = distance() || 1;
+          const first = cards[0]?.offsetLeft ?? 0;
+          return [...new Set(cards.map((c) => Math.min(1, (c.offsetLeft - first) / d) * SLIDE)), 1];
+        };
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root.current,
             // Pin once the section's bottom reaches the screen's bottom, so heading, photo and row are all in view.
             start: "bottom bottom",
-            end: () => `+=${distance()}`,
+            end: () => `+=${distance() / SLIDE}`,
             pin: true,
-            scrub: 0.6,
+            // Tied 1:1 to scroll (Lenis already smooths the wheel; touch scrolling is native), so the
+            // row is always exactly where the scroll says, even on a fast flick.
+            scrub: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            snap: {
+              snapTo: (v: number) => stops().reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)),
+              duration: { min: 0.2, max: 0.5 },
+              delay: 0.1,
+              inertia: false,
+              ease: "power2.out",
+            },
           },
         });
+        tl.to(track.current, { x: () => -distance(), ease: "none", duration: SLIDE }).to({}, { duration: 1 - SLIDE });
       });
       return () => mm.revert();
     },
@@ -49,7 +67,7 @@ export default function Health() {
     <section ref={root} className="bg-ink py-12 text-white md:py-28 lg:py-[clamp(2.5rem,7svh,4.5rem)]">
       <div className="mx-auto px-[8.5vw] md:px-8 max-w-[1440px]">
         <div className="mb-6 grid gap-4 md:mb-14 md:grid-cols-[220px_1fr] md:gap-8 lg:mb-8">
-          <Eyebrow n="05" light>
+          <Eyebrow n="04" light>
             Lifestyle disorders
           </Eyebrow>
           <SplitHeading
@@ -77,20 +95,20 @@ export default function Health() {
           {/* Phones: one row of the four conditions, moved sideways by scrolling (see above).
               From md up both wrappers dissolve into the grid. */}
           <div ref={viewport} className="max-md:-mx-[8.5vw] max-md:overflow-hidden md:contents">
-          <div ref={track} className="max-md:flex max-md:w-max max-md:gap-3 max-md:px-[8.5vw] max-md:will-change-transform md:contents">
+          <div ref={track} className="max-md:flex max-md:w-max max-md:items-stretch max-md:gap-3 max-md:px-[8.5vw] max-md:will-change-transform md:contents">
           {conditions.map((c, i) => (
-            <Reveal key={c.key} delay={i * 0.08} className="h-full max-md:w-[64vw] max-md:shrink-0">
+            <Reveal key={c.key} delay={i * 0.08} className="h-full max-md:flex max-md:h-auto max-md:w-[72vw] max-md:shrink-0">
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className="group flex h-full flex-col rounded-[28px] border border-white/10 bg-ink-2 p-5 transition-colors hover:border-red md:p-6 lg:p-4"
+                className="group flex h-full w-full flex-col rounded-[28px] border border-white/10 bg-ink-2 p-4 transition-colors hover:border-red md:p-6 lg:p-4"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-2xl font-semibold uppercase tracking-tight lg:text-xl">{c.key}</h3>
+                    <h3 className="font-display text-xl font-semibold uppercase tracking-tight md:text-2xl lg:text-xl">{c.key}</h3>
                     <p className="mt-1 text-xs text-white/50">{c.full}</p>
                   </div>
-                  <HeartPulse className="h-5 w-5 text-red transition-transform duration-500 group-hover:scale-125" />
+                  <HeartPulse className="h-5 w-5 shrink-0 text-red transition-transform duration-500 group-hover:scale-125" />
                 </div>
                 <svg viewBox="0 0 200 76" className="my-3 h-12 w-full overflow-visible md:my-5 md:h-16 lg:my-2 lg:h-[min(4rem,4.5svh)]">
                   <path d="M0 75 H200" className="stroke-white/10" strokeWidth="1" fill="none" />
