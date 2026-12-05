@@ -9,7 +9,7 @@ import { cloudinary } from "@/lib/cloudinary";
 import { photoLabel, useColumnCount, useGalleryPhotos, type Photo } from "@/lib/gallery";
 import { markReady } from "@/lib/ready";
 import GalleryLightbox from "./GalleryLightbox";
-import { Eyebrow, SplitHeading } from "./ui";
+import { SplitHeading } from "./ui";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 type Layout = "frame" | "grid";
@@ -28,17 +28,18 @@ export default function GalleryWall() {
       {/* One compact header row, so the photos start well inside the first screen. */}
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
         <div>
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
-            <ArrowLeft className="h-4 w-4" /> Back to home
+          {/* The red disc is the way back home; the label names the page. */}
+          <Link href="/" aria-label="Back to home" className="group inline-flex items-center gap-3 text-sm font-medium">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-red text-white shadow-[0_6px_18px_-6px_rgba(217,38,28,0.7)] transition-transform duration-500 ease-out-expo group-hover:-translate-x-1">
+              <ArrowLeft className="h-4 w-4" />
+            </span>
+            Gallery
           </Link>
-          <div className="mt-5 flex items-center gap-3">
-            <Eyebrow n="—">Gallery</Eyebrow>
-          </div>
           <SplitHeading
             as="h1"
             text="Every rep on record."
             italic={["on", "record."]}
-            className="mt-3 font-display text-[clamp(2.2rem,5vw,4.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.045em]"
+            className="mt-4 font-display text-[clamp(2.2rem,5vw,4.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.045em]"
           />
         </div>
 

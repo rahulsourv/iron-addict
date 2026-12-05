@@ -15,7 +15,10 @@ const shapes = ["aspect-[4/5]", "aspect-[1/1]", "aspect-[3/4]", "aspect-[5/4]"];
 // The strip needs enough tiles to be wider than the screen, so a short gallery is repeated.
 const MIN_TILES = 8;
 const PX_PER_SECOND = 60;
-const fadeEdges = "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)";
+// Soft fade at the top and bottom of the strip.
+const fadeEdges = "linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent)";
+// The home page shows the latest ten; the rest live on /gallery.
+const TOP = 10;
 
 /**
  * Home-page teaser: the admin's photos drifting left in an endless strip (like the member
@@ -23,7 +26,8 @@ const fadeEdges = "linear-gradient(to right, transparent, #000 6%, #000 94%, tra
  * Hidden until there is a published photo.
  */
 export default function Gallery() {
-  const { photos } = useGalleryPhotos();
+  const { photos: all } = useGalleryPhotos();
+  const photos = all.slice(0, TOP);
   const [open, setOpen] = useState<number | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
@@ -64,7 +68,7 @@ export default function Gallery() {
             className="group inline-flex w-fit items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-medium text-white transition-colors duration-500 hover:bg-red"
           >
             View all photos
-            <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs tabular-nums">{photos.length}</span>
+            <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs tabular-nums">{all.length}</span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink transition-transform duration-500 ease-out-expo group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" />
             </span>

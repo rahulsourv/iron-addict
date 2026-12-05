@@ -87,29 +87,33 @@ export default function Coach() {
             italic={["personally"]}
             className="mt-3 font-display text-[clamp(1.75rem,4.8vw,4.6rem)] md:mt-6 font-semibold uppercase leading-[1] tracking-[-0.04em] lg:mt-4 lg:text-[min(3.4vw,7svh)]"
           />
-          {/* Phones: a compact profile row instead of the big portrait card, so the whole photo
-              (head included) shows and the section still fits one screen. */}
-          <Reveal delay={0.05} className="mt-5 flex items-center gap-4 md:hidden">
-            <div className="relative aspect-[5/6] w-[min(36vw,150px)] shrink-0 [@media(max-height:820px)]:w-[31vw] overflow-hidden rounded-[24px] bg-ink shadow-[0_14px_30px_-16px_rgba(0,0,0,0.55)]">
+          {/* Phones: a big portrait (about half the screen) with name, role and the coach's line
+              on top of it, so the section reads as a profile and still fits one screen. */}
+          <Reveal delay={0.05} className="mt-4 md:hidden">
+            <div className="relative h-[46svh] overflow-hidden rounded-[28px] bg-ink shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]">
               <Image
                 src={coach.photo || "/brand/iron-addicts-icon-tile.svg"}
                 alt={coach.name || coach.role}
                 fill
-                sizes="150px"
-                className={coach.photo ? "object-cover object-[56%_12%] scale-[1.08]" : "object-contain p-3"}
+                sizes="100vw"
+                className={coach.photo ? "object-cover object-[55%_15%]" : "object-contain p-10"}
               />
-            </div>
-            <div className="min-w-0">
-              <span className="inline-block rounded-full bg-red px-2.5 py-1 text-[11px] font-medium text-white">{coach.role}</span>
-              <p className="mt-2.5 font-display text-[clamp(20px,6vw,26px)] font-semibold uppercase leading-[0.95] tracking-tight">{coach.name || "Iron Addicts"}</p>
-              <p className="serif-i mt-1 text-[17px] text-muted">Iron Addicts Unisex Gym</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <span className="inline-block rounded-full bg-red px-2.5 py-1 text-[11px] font-medium">{coach.role}</span>
+                <p className="mt-2 font-display text-[28px] font-semibold uppercase leading-[0.95] tracking-tight">{coach.name || "Iron Addicts"}</p>
+                <p className="serif-i mt-1.5 text-[16px] leading-snug text-white/85">&ldquo;{coach.shortQuote}&rdquo;</p>
+              </div>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted md:mt-6 md:text-[17px] lg:mt-4 lg:text-[16px]">
-              Iron Addicts is owner-run. The person who built this gym is the one on the floor with you — writing your
-              program, correcting your form and checking your progress every week. No hand-offs, no junior trainers.
+              <span className="md:hidden">Owner-run: he writes your program, fixes your form and checks your progress every week.</span>
+              <span className="max-md:hidden">
+                Iron Addicts is owner-run. The person who built this gym is the one on the floor with you — writing your
+                program, correcting your form and checking your progress every week. No hand-offs, no junior trainers.
+              </span>
             </p>
           </Reveal>
 
@@ -123,7 +127,7 @@ export default function Coach() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.3}>
+          <Reveal delay={0.3} className="max-md:hidden">
             <figure className="relative mt-7 rounded-[24px] bg-ink p-5 pt-6 max-md:[@media(max-height:820px)]:mt-6 max-md:[@media(max-height:820px)]:p-4 max-md:[@media(max-height:820px)]:pt-5 text-white md:mt-10 md:rounded-[28px] md:p-9 lg:mt-7 lg:p-7">
               <Quote className="absolute -top-4 left-6 h-9 w-9 rounded-full bg-red p-2 md:left-9" />
               <blockquote className="serif-i text-[18px] leading-snug md:text-3xl lg:text-[min(2vw,4svh)]">{coach.quote}</blockquote>

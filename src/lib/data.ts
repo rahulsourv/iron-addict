@@ -224,6 +224,8 @@ export const coach = {
   specialties: ["Powerlifting", "Bodybuilding", "PCOD & PCOS", "Fat loss"],
   // From the owner's own Google Business post.
   quote: "Best in PCOD, PCOS and fat loss. Bodybuilding is our strongest part — and in powerlifting, we make champions.",
+  // One line for the phone portrait.
+  shortQuote: "In powerlifting, we make champions.",
 };
 
 // ---------------------------------------------------------------------------

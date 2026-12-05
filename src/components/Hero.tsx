@@ -154,7 +154,8 @@ export default function Hero() {
           const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 };
           gsap.to(el, {
             xPercent: 45 * dir * depth,
-            yPercent: 30 * depth,
+            // Phones: no downward drift, so the plates never slide over the photo below.
+            yPercent: window.innerWidth < 768 ? 0 : 30 * depth,
             rotate: 18 * dir,
             ease: "none",
             force3D: true,
@@ -265,7 +266,7 @@ export default function Hero() {
           screen; the red plate sits top-right behind the headline and the black one rises from the
           bottom-left corner, each with a small blurred plate tucked behind it.
           From md up: everything centred, black plate left, red plate right. */}
-      <div className="relative flex min-h-[100svh] flex-col items-start justify-start px-[8.5vw] md:px-8 pt-[max(7rem,15svh)] pb-[34svh] md:items-center md:justify-center md:pt-32 md:pb-16">
+      <div className="relative flex min-h-[100svh] flex-col items-start justify-start max-md:overflow-clip px-[8.5vw] md:px-8 pt-[max(7rem,15svh)] pb-[34svh] md:items-center md:justify-center md:pt-32 md:pb-16">
         <SidePlate dir={-1} tone="red" small className="bottom-[12svh] left-[62vw] w-[22vw] md:bottom-auto md:top-[12%] md:left-[9vw] md:w-[min(11vw,20svh)]" />
         <SidePlate
           dir={-1}

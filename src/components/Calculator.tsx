@@ -131,8 +131,16 @@ export default function Calculator() {
   const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
   const maintenance = Math.round((bmr * activity[act].f) / 10) * 10;
   const g = goals.find((x) => x.id === goal)!;
-  const target = Math.round((maintenance * (1 + g.adj)) / 10) * 10;
-  const protein = Math.round(weight * (goal === "lose" ? 2 : 1.8));
+  // Never suggest eating below a safe floor, however small the person.
+  const floor = sex === "male" ? 1500 : 1200;
+  const target = Math.max(floor, Math.round((maintenance * (1 + g.adj)) / 10) * 10);
+  // Protein is set per kg of a healthy reference weight, not total weight: for someone carrying
+  // extra fat, grams per kg of total weight overshoots badly (120 kg would mean 240 g a day).
+  // Reference = your weight, capped at a BMI of 25 for your height. g/kg from sports-nutrition
+  // guidance: higher in a deficit to protect muscle, 1.6 to maintain, 1.8 to build.
+  const refWeight = Math.min(weight, 25 * (height / 100) ** 2);
+  const proteinPerKg = { lose: 2, maintain: 1.6, gain: 1.8 }[goal];
+  const protein = Math.round((refWeight * proteinPerKg) / 5) * 5;
   // Gauge position across 15–35 BMI.
   const marker = Math.min(100, Math.max(0, ((bmi - 15) / 20) * 100));
 
@@ -294,7 +302,7 @@ export default function Calculator() {
               <span className="ml-1 text-base font-normal text-white/75">kcal</span>
             </p>
             <p className="mt-2 text-xs text-white/75">
-              {g.adj === 0 ? "Hold steady" : `${g.adj > 0 ? "+" : ""}${Math.round(g.adj * 100)}% vs maintenance`}
+              {target === maintenance ? "Hold steady" : `${target > maintenance ? "+" : ""}${Math.round((target / maintenance - 1) * 100)}% vs maintenance`}
             </p>
           </div>
 

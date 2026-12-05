@@ -224,5 +224,5 @@ export function TiltCard({ children, className = "" }: { children: React.ReactNo
  * and the next card peeks in to show there is more. From md up these classes do nothing.
  */
 export const swipeRow =
-  "max-md:-mx-[8.5vw] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[8.5vw] max-md:scroll-px-[8.5vw] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden";
+  "max-md:-mx-[8.5vw] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:touch-pan-x max-md:touch-pan-y max-md:px-[8.5vw] max-md:scroll-px-[8.5vw] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden";
 export const swipeItem = "max-md:w-[78vw] max-md:shrink-0 max-md:snap-start";

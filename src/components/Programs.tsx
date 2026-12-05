@@ -90,7 +90,7 @@ export default function Programs() {
                     <span className={`rounded-full border px-3 py-1 text-xs ${t.chip}`}>Program {s.no}</span>
                     <span className={`text-sm ${t.muted}`}>{s.no} / 06</span>
                   </div>
-                  <h3 className="mt-6 font-display text-[clamp(2rem,4.2vw,4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto lg:text-[min(3.6vw,7svh)]">
+                  <h3 className="mt-5 font-display text-[min(7.4vw,2rem)] md:text-[clamp(2rem,4.2vw,4rem)] [overflow-wrap:anywhere] font-semibold uppercase leading-[0.95] tracking-[-0.04em] md:mt-auto lg:text-[min(3.6vw,7svh)]">
                     {s.title}
                   </h3>
                   <p className="serif-i mt-2 text-2xl md:mt-3 md:text-3xl">{s.tagline}</p>
