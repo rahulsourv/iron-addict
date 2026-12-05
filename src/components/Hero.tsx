@@ -255,7 +255,7 @@ export default function Hero() {
             font's overlapping contours (lines inside the letters); this grows the solid glyphs and
             keeps only the ring outside them. */}
         <filter id="ia-outline" x="-5%" y="-10%" width="110%" height="120%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="grown" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="grown" />
           <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring" />
           <feFlood floodColor="#d9261c" />
           <feComposite in2="ring" operator="in" />
@@ -360,7 +360,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
-                className={`text-red will-change-transform md:max-w-[26rem] ${
+                className={`text-red will-change-transform md:max-w-[30rem] ${
                   c.align === "right" ? "text-right" : ""
                 }`}
               >
@@ -368,7 +368,7 @@ export default function Hero() {
                   <motion.span
                     variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
                     transition={{ duration: 0.9, ease }}
-                    className="block font-display text-[clamp(1.4rem,6.6vw,2rem)] md:text-[clamp(2.1rem,3.4vw,3.6rem)] font-black uppercase leading-[0.95] tracking-[0.01em] [word-spacing:0.12em] [filter:url(#ia-outline)]"
+                    className="block font-display text-[clamp(1.45rem,6.8vw,2.05rem)] font-bold uppercase leading-[0.92] tracking-[0.01em] [filter:url(#ia-outline)] [word-spacing:0.08em] md:text-[clamp(2.4rem,3.7vw,4rem)]"
                   >
                     {c.title}
                   </motion.span>
@@ -376,7 +376,7 @@ export default function Hero() {
                 <motion.span
                   variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }}
                   transition={{ duration: 0.8 }}
-                  className="serif-i mt-1.5 block text-lg font-medium text-red md:mt-2 [text-shadow:0_2px_14px_rgba(0,0,0,0.5)] md:text-3xl"
+                  className="serif-i mt-2 block text-[17px] leading-tight text-white/90 [text-shadow:0_2px_14px_rgba(0,0,0,0.6)] md:mt-3 md:text-[26px]"
                 >
                   {c.sub}
                 </motion.span>
@@ -385,8 +385,8 @@ export default function Hero() {
           ))}
 
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white md:p-10">
-            <p className="font-display text-[11px] uppercase tracking-[0.2em] opacity-80">Iron Addicts · Unisex Gym</p>
-            <p className="serif-i max-w-xs text-right text-2xl leading-tight md:text-4xl">Discipline over motivation.</p>
+            <p className="max-w-[11rem] font-display text-[10px] uppercase leading-relaxed tracking-[0.22em] text-white/70 md:max-w-none md:text-[11px]">Iron Addicts · Unisex Gym</p>
+            <p className="serif-i max-w-[13rem] text-right text-[22px] leading-[1.05] md:max-w-sm md:text-[44px]">Discipline over motivation.</p>
           </div>
         </div>
       </div>

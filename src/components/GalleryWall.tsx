@@ -24,36 +24,40 @@ export default function GalleryWall() {
   useEffect(() => markReady(), []);
 
   return (
-    <main className="mx-auto max-w-[1440px] pt-32 px-[8.5vw] md:px-8 pb-24 md:pt-40 md:pb-36">
-      <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
-        <ArrowLeft className="h-4 w-4" /> Back to home
-      </Link>
-
-      <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <main className="mx-auto max-w-[1440px] px-[8.5vw] pb-16 pt-28 md:px-8 md:pb-24 md:pt-32">
+      {/* One compact header row, so the photos start well inside the first screen. */}
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
         <div>
-          <Eyebrow n="—">Gallery</Eyebrow>
+          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
+            <ArrowLeft className="h-4 w-4" /> Back to home
+          </Link>
+          <div className="mt-5 flex items-center gap-3">
+            <Eyebrow n="—">Gallery</Eyebrow>
+          </div>
           <SplitHeading
             as="h1"
             text="Every rep on record."
             italic={["on", "record."]}
-            className="mt-6 font-display text-[clamp(2.4rem,7vw,6.4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.045em]"
+            className="mt-3 font-display text-[clamp(2.2rem,5vw,4.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.045em]"
           />
-          <p className="mt-6 max-w-md text-muted">
-            The floor, the iron and the people who show up at Iron Addicts, Uttarpara. Tap any photo to see it full size.
-          </p>
         </div>
 
-        {status === "ready" && photos.length > 0 && (
-          <div className="flex items-center gap-4">
-            <span className="text-sm tabular-nums text-muted">
-              {photos.length} {photos.length === 1 ? "photo" : "photos"}
-            </span>
-            <LayoutToggle value={layout} onChange={setLayout} />
-          </div>
-        )}
+        <div className="flex flex-col gap-4 md:max-w-sm md:items-end md:text-right">
+          <p className="text-sm text-muted md:text-[15px]">
+            The floor, the iron and the people who show up at Iron Addicts, Uttarpara. Tap any photo to see it full size.
+          </p>
+          {status === "ready" && photos.length > 0 && (
+            <div className="flex items-center gap-4">
+              <span className="text-sm tabular-nums text-muted">
+                {photos.length} {photos.length === 1 ? "photo" : "photos"}
+              </span>
+              <LayoutToggle value={layout} onChange={setLayout} />
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="mt-12 md:mt-16">
+      <div className="mt-8 md:mt-10">
         {status === "loading" && <Skeleton />}
         {status !== "loading" && photos.length === 0 && <Empty failed={status === "error"} />}
         {photos.length > 0 &&

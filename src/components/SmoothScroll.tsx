@@ -72,8 +72,17 @@ export default function SmoothScroll() {
   return null;
 }
 
+/**
+ * The on-screen element with this id. Next keeps the previous page mounted but hidden after a
+ * client navigation, so the same id (#trial, #top…) can exist twice; only a visible one counts.
+ */
+export function findSection(id: string): HTMLElement | null {
+  const all = document.querySelectorAll<HTMLElement>(`[id="${CSS.escape(id)}"]`);
+  return [...all].find((el) => el.getClientRects().length > 0) ?? null;
+}
+
 export function scrollToId(id: string, instant = false) {
-  const el = document.getElementById(id);
+  const el = findSection(id);
   if (!el) return;
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: -80, duration: 1.4, immediate: instant, force: true });
   else el.scrollIntoView({ behavior: instant ? "auto" : "smooth" });

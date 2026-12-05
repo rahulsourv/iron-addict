@@ -110,11 +110,12 @@ export default function Programs() {
                   </div>
                 </div>
                 <div className="relative order-first min-h-0 flex-1 overflow-hidden md:order-none md:m-3 md:rounded-[24px]">
-                  <div data-photo className="absolute inset-0">
-                    <Image src={img(s.photo)} alt={s.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                  <div data-photo className="absolute inset-0 will-change-transform">
+                    {/* Eager, so a photo is decoded before its card slides in rather than mid-scroll (a hitch). */}
+                    <Image src={img(s.photo)} alt={s.title} fill loading="eager" sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   </div>
                 </div>
-                <div data-shade aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
+                <div data-shade aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0 will-change-[opacity]" />
               </article>
             </div>
             </Fragment>

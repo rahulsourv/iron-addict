@@ -75,7 +75,7 @@ export default function About() {
   );
 
   return (
-    <section ref={root} className="mx-auto max-w-[1440px] px-[8.5vw] md:px-8 py-12 md:py-28 lg:py-[clamp(2.5rem,7svh,4.5rem)]">
+    <section id="about" ref={root} className="mx-auto max-w-[1440px] px-[8.5vw] md:px-8 py-12 md:py-28 lg:py-[clamp(2.5rem,7svh,4.5rem)]">
       <div className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-10">
         <Eyebrow n="01">About the gym</Eyebrow>
         <div>

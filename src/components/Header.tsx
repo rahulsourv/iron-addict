@@ -6,27 +6,29 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { MapPin, Menu, X } from "lucide-react";
 import { HV_PROTEIN_URL, MAPS_URL } from "@/lib/data";
-import { scrollToId } from "./SmoothScroll";
+import { findSection, scrollToId } from "./SmoothScroll";
 import { useReady } from "@/lib/ready";
 
-// `href` links go to their own page; the rest scroll to a section of the home page.
+// In the order the sections appear on the home page. `href` links go to their own page;
+// the rest scroll to a section of the home page.
 const links: { id: string; label: string; href?: string }[] = [
-  { id: "programs", label: "Programs" },
+  { id: "about", label: "About" },
   { id: "coach", label: "Coach" },
+  { id: "programs", label: "Programs" },
   { id: "calculator", label: "Calculator" },
   { id: "pricing", label: "Pricing" },
   { id: "gallery", label: "Gallery", href: "/gallery" },
   { id: "faq", label: "FAQ" },
 ];
 
-/** Small protein-tub glyph for the HV Protein link. */
+/** Protein-tub outline for the HV Protein link; drawn in currentColor. */
 function ProteinTubIcon({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <rect x="5" y="2.5" width="14" height="4" rx="1.2" fill="#111" />
-      <path d="M5.5 7.5h13l-.9 12.6a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4Z" fill="#111" />
-      <rect x="8.2" y="10.5" width="7.6" height="6.5" rx="1" fill="#ffb300" />
-      <path d="M10 13.7h4" stroke="#111" strokeWidth="1.3" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" className={className} aria-hidden>
+      <rect x="5" y="2.75" width="14" height="4" rx="1.2" />
+      <path d="M5.6 6.75h12.8l-.95 13a1.6 1.6 0 0 1-1.6 1.5H8.15a1.6 1.6 0 0 1-1.6-1.5Z" />
+      <rect x="8.4" y="10.6" width="7.2" height="6.2" rx="1" />
+      <path d="M10.4 13.7h3.2" />
     </svg>
   );
 }
@@ -42,11 +44,12 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Scroll if the section is on this page; otherwise jump to it on the home page.
+  // Scroll if the section is on this page; otherwise go to it on the home page. The logo ("top")
+  // always means the home page, so from /gallery it navigates instead of scrolling the gallery.
   const go = (id: string, href?: string) => {
     setOpen(false);
     if (href) router.push(href);
-    else if (document.getElementById(id)) scrollToId(id);
+    else if ((id !== "top" || pathname === "/") && findSection(id)) scrollToId(id);
     else router.push(id === "top" ? "/" : `/#${id}`);
   };
 
@@ -95,9 +98,9 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => setHover(null)}
-              className="group ml-2 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ffb300] py-1.5 pl-2.5 pr-4 text-[14px] font-semibold text-ink shadow-[0_6px_18px_-8px_rgba(255,179,0,0.9)] transition-transform duration-300 hover:-translate-y-0.5"
+              className="group ml-1 flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2 text-[14px] font-semibold text-[#f2a900] transition-colors duration-300 hover:text-[#d99700] xl:px-4"
             >
-              <ProteinTubIcon className="h-5 w-5 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
+              <ProteinTubIcon className="h-[18px] w-[18px] transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
               HV Protein
             </a>
           </nav>
@@ -145,7 +148,7 @@ export default function Header() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-              className="absolute inset-x-2 bottom-2 rounded-[28px] bg-paper p-6 md:inset-x-auto md:right-3 md:w-[420px]"
+              className="absolute inset-x-2 bottom-2 max-h-[calc(100svh-1rem)] overflow-y-auto overscroll-contain rounded-[28px] bg-paper p-6 md:inset-x-auto md:right-3 md:w-[420px]"
             >
               <div className="mb-6 flex items-center justify-between">
                 <span className="text-sm text-muted">Menu</span>
@@ -160,10 +163,10 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 + i * 0.05 }}
                   onClick={() => go(l.id, l.href)}
-                  className="flex w-full items-center justify-between border-b border-line py-4 font-display text-2xl font-medium"
+                  className="flex w-full items-center justify-between border-b border-line py-3.5 font-display text-2xl font-medium"
                 >
                   {l.label}
-                  <span className="text-sm text-muted">0{i + 1}</span>
+                  <span className="text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
                 </motion.button>
               ))}
               <a
@@ -171,12 +174,12 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-3 flex w-full items-center justify-between rounded-2xl bg-[#ffb300] px-4 py-4 font-display text-2xl font-medium text-ink"
+                className="flex w-full items-center justify-between border-b border-line py-3.5 font-display text-2xl font-medium text-[#f2a900]"
               >
                 <span className="flex items-center gap-2">
                   <ProteinTubIcon className="h-7 w-7" /> HV Protein
                 </span>
-                <span className="rounded-full bg-ink px-2 py-0.5 text-xs text-[#ffb300]">Shop ↗</span>
+                <span className="text-sm">Shop ↗</span>
               </a>
               <div className="mt-6 grid grid-cols-2 gap-2">
                 <a
