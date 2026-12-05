@@ -1,7 +1,7 @@
 // Admin session handling for the Iron Addicts backend
 // (github.com/rahulsourv/iron-addict-backend).
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://iron-addict-backend.onrender.com").replace(/\/+$/, "");
 
 const STORAGE_KEY = "iron-addicts-admin";
 
