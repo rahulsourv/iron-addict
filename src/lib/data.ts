@@ -13,7 +13,7 @@ export const gym = {
   reviews: 152,
   hours: [
     { days: "Mon – Sat", time: "7:00 AM – 12:30 PM · 4:30 – 9:30 PM" },
-    { days: "Sunday", time: "9:00 – 11:00 AM" },
+    { days: "Sunday", time: "Closed" },
   ],
 };
 

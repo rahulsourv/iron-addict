@@ -80,7 +80,7 @@ const phoneBtn = "max-md:w-full max-md:justify-between max-md:py-2 max-md:pl-6 m
 
 const chips = [
   {
-    title: "Open 7 days a week",
+    title: "Open 6 days a week",
     sub: "Morning & evening batches",
     pos: "left-[6%] top-[6%] md:left-[8%] md:top-[12%]",
     align: "left",

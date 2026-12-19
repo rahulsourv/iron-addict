@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 const stats = [
   { v: gym.rating, s: "★", l: "Google rating", d: 1 },
   { v: gym.reviews, s: "+", l: "Google reviews", d: 0 },
-  { v: 7, s: "", l: "Days a week open", d: 0 },
+  { v: 6, s: "", l: "Days a week open", d: 0 },
 ];
 
 function Count({ v, s, d = 0 }: { v: number; s: string; d?: number }) {
