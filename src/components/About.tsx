@@ -44,7 +44,7 @@ const features = [
     photo: photos.rack,
     tag: "Coaching",
     title: "Coached by the owner",
-    text: "The owner coaches the floor personally — form checks, spotting and program tweaks, not just a front desk.",
+    text: "The owner is out on the floor for form checks, spotting and advice, not just at a front desk.",
     speed: "0.6",
   },
   {

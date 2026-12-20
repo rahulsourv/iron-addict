@@ -158,27 +158,34 @@ export const quiz = {
   days: ["2 – 3 days", "4 days", "5 – 6 days"],
 };
 
+// Gym membership: these two are the only options.
 export const plans = [
   {
-    name: "Starter",
-    monthly: 2499,
-    note: "For self-driven lifters",
-    features: ["Full gym floor access", "Locker & shower", "Starter program", "Monthly body-comp scan"],
+    name: "Monthly",
+    price: 700,
+    per: "/month",
+    note: "Pay month by month",
+    billing: "Billed every month",
+    features: ["Full gym floor access", "All six training programs", "Renew when you want"],
   },
   {
-    name: "Coached",
-    monthly: 3999,
-    note: "Most members choose this",
-    features: ["Everything in Starter", "Program for your discipline", "Nutrition blueprint", "Bi-weekly check-ins with the coach"],
+    name: "Yearly",
+    price: 4000,
+    per: "/year",
+    note: "One payment, 12 months",
+    billing: "Works out to about ₹333 a month",
+    features: ["Full gym floor access", "All six training programs", "Save ₹4,400 over paying monthly"],
     featured: true,
   },
-  {
-    name: "Personal",
-    monthly: 6999,
-    note: "1-on-1, fully managed",
-    features: ["Personal coaching sessions", "Meet / stage prep", "Lifestyle disorder protocol", "Bloodwork review"],
-  },
 ];
+
+// Personal coaching is only for people who train somewhere else. Gym members don't get personal training.
+export const outsideCoaching = {
+  monthly: 3000,
+  whatsapp: `${gym.whatsapp}?text=${encodeURIComponent(
+    "Hi, I'd like to request personal coaching outside Iron Addicts. My location / gym is: ",
+  )}`,
+};
 
 export const reviews = [
   { name: "Arjun M.", tag: "Powerlifting", text: "Added 60kg to my total in one meet cycle. The technique audits changed everything." },
@@ -196,6 +203,10 @@ export const faqs = [
   {
     q: "Is Iron Addicts beginner friendly?",
     a: "Completely. Every new member gets an assessment and a starter program, and the head coach is on the floor during training hours.",
+  },
+  {
+    q: "Do you offer personal training?",
+    a: "Not inside our gym. If you live far away or train at another gym, you can request the coach to come to you: ₹3,000 a month plus travel costs.",
   },
   {
     q: "Is it really a unisex gym?",

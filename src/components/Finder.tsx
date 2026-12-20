@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, RotateCcw } from "lucide-react";
-import { img, quiz, services, type ServiceId } from "@/lib/data";
+import { img, plans, quiz, services, type ServiceId } from "@/lib/data";
 import { Eyebrow, PillButton, SplitHeading } from "./ui";
 import { scrollToId } from "./SmoothScroll";
 
@@ -15,12 +15,6 @@ const steps = [
   { key: "exp", q: "How long have you been training?" },
   { key: "days", q: "How many days a week can you train?" },
 ] as const;
-
-function recommendPlan(a: Answers) {
-  if (a.goal === "enhanced" || a.goal === "powerlifting" || a.exp === "Brand new") return "Personal";
-  if (a.days === "2 – 3 days") return "Starter";
-  return "Coached";
-}
 
 export default function Finder() {
   const [step, setStep] = useState(0);
@@ -62,7 +56,7 @@ export default function Finder() {
               italic={["Ask"]}
               className="mt-4 font-display text-[clamp(1.75rem,4.4vw,4rem)] md:mt-6 font-semibold uppercase leading-[1] tracking-[-0.04em] lg:text-[min(3.4vw,7svh)]"
             />
-            <p className="mt-3 max-w-sm text-sm text-muted md:mt-6 md:text-base max-md:[@media(max-height:820px)]:hidden">Three quick questions. We&apos;ll match you to a program and a plan.</p>
+            <p className="mt-3 max-w-sm text-sm text-muted md:mt-6 md:text-base max-md:[@media(max-height:820px)]:hidden">Three quick questions. We&apos;ll match you to a program.</p>
 
             {/* progress */}
             <div className="mt-5 flex gap-2 md:mt-10">
@@ -148,7 +142,7 @@ export default function Finder() {
                       <dl className="mt-6 space-y-2 border-t border-white/15 pt-5 text-sm">
                         <div className="flex justify-between"><dt className="text-white/60">Experience</dt><dd>{a.exp}</dd></div>
                         <div className="flex justify-between"><dt className="text-white/60">Schedule</dt><dd>{a.days} / week</dd></div>
-                        <div className="flex justify-between"><dt className="text-white/60">Suggested plan</dt><dd className="font-semibold">{recommendPlan(a)}</dd></div>
+                        <div className="flex justify-between"><dt className="text-white/60">Membership</dt><dd className="font-semibold">From ₹{plans[0].price} / month</dd></div>
                       </dl>
                       <div className="mt-7 flex flex-wrap items-center gap-3">
                         <PillButton variant="red" onClick={() => scrollToId("trial")}>Book trial</PillButton>

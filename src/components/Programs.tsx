@@ -64,7 +64,7 @@ export default function Programs() {
             className="mt-4 font-display text-[clamp(2.2rem,5.6vw,5.4rem)] md:mt-6 font-semibold uppercase leading-[1] tracking-[-0.04em] lg:text-[min(4.4vw,8svh)]"
           />
         </div>
-        <p className="max-w-sm text-sm text-muted md:text-base">Every program is coached, measured and built around one person — you.</p>
+        <p className="max-w-sm text-sm text-muted md:text-base">Pick the program that fits your goal, with the coach on the floor to guide you.</p>
       </div>
 
       <div className="relative">

@@ -83,8 +83,8 @@ export default function Coach() {
         <div className="min-w-0">
           <Eyebrow n="02">Meet the coach</Eyebrow>
           <SplitHeading
-            text="One coach. Every rep personally watched."
-            italic={["personally"]}
+            text="One coach. Always on the floor."
+            italic={["Always"]}
             className="mt-3 font-display text-[clamp(1.75rem,4.8vw,4.6rem)] md:mt-6 font-semibold uppercase leading-[1] tracking-[-0.04em] lg:mt-4 lg:text-[min(3.4vw,7svh)]"
           />
           {/* Phones: a big portrait (about half the screen) with name, role and the coach's line
@@ -109,10 +109,10 @@ export default function Coach() {
 
           <Reveal delay={0.1}>
             <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted md:mt-6 md:text-[17px] lg:mt-4 lg:text-[16px]">
-              <span className="md:hidden">Owner-run: he writes your program, fixes your form and checks your progress every week.</span>
+              <span className="md:hidden">Owner-run: the person who built this gym is on the floor to guide you and fix your form.</span>
               <span className="max-md:hidden">
-                Iron Addicts is owner-run. The person who built this gym is the one on the floor with you — writing your
-                program, correcting your form and checking your progress every week. No hand-offs, no junior trainers.
+                Iron Addicts is owner-run. The person who built this gym is the one on the floor, there to guide
+                you and correct your form. No hand-offs, no junior trainers.
               </span>
             </p>
           </Reveal>
